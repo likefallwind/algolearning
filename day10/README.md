@@ -67,6 +67,49 @@ docker-compose up -d
 curl http://localhost:8000/health
 make test  # 容器内测试也通过
 ```
+---
+
+## 📖 补充阅读
+
+### 容器镜像优化技巧
+
+ML 模型的 Docker 镜像很容易膨胀到好几 GB。优化技巧：
+- **多阶段构建**：构建阶段安装编译依赖，运行阶段只拷贝产物
+- **选择合适基础镜像**：`python:3.11-slim`（~150MB）vs `python:3.11`（~1GB）
+- **合并 RUN 指令**：减少镜像层数
+- **使用 `.dockerignore`**：排除 `.git`、`__pycache__`、`data/` 等
+- **清理 pip 缓存**：`pip install --no-cache-dir`
+
+推荐阅读：
+- [Docker 多阶段构建](https://docs.docker.com/build/building/multi-stage/) — 官方指南
+- [distroless 镜像](https://github.com/GoogleContainerTools/distroless) — Google 的最小化容器镜像
+
+### 从 Docker 到 Kubernetes
+
+Docker 解决了"单机环境一致性"的问题，但生产中还需要：
+- **水平扩缩容**：根据流量自动增减实例
+- **滚动更新**：零停机部署新版本
+- **健康检查**：自动重启不健康的容器
+- **资源限制**：CPU/GPU/内存 quota
+
+这些都是 Kubernetes 的核心能力。
+
+推荐阅读：
+- [Kubernetes 入门](https://kubernetes.io/docs/tutorials/) — 官方教程
+- [KServe](https://kserve.github.io/website/) — Kubernetes 上的 ML 模型服务框架
+- [Seldon Core](https://docs.seldon.io/projects/seldon-core/en/latest/) — 另一个 K8s ML 部署方案
+
+### 容器安全
+
+生产环境中的容器安全要点：
+- **不以 root 运行**：使用 `USER nonroot`
+- **扫描漏洞**：使用 `trivy` 或 `snyk` 扫描镜像
+- **签名验证**：确保镜像来源可信
+
+推荐阅读：
+- [Docker 安全最佳实践](https://docs.docker.com/develop/security-best-practices/) — 官方安全指南
+
+---
 
 ## 📖 参考资源
 

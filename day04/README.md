@@ -131,6 +131,50 @@ make install && make lint && make test
 
 ---
 
+## 📖 补充阅读
+
+### 实验可复现性的三个层次
+
+1. **代码可复现**：Git 管理代码，固定依赖版本
+2. **数据可复现**：DVC（Data Version Control）管理数据集版本
+3. **环境可复现**：Docker 锁定运行环境
+
+很多人只做了第 1 层，但真正的可复现性需要三层全覆盖。MLflow 帮助记录实验元数据，而 Hydra 帮助管理配置——两者结合可以大幅提升可复现性。
+
+推荐阅读：
+- [DVC 文档](https://dvc.org/doc) — 数据版本控制工具
+- [Weights & Biases](https://wandb.ai/) — 另一个流行的实验追踪工具，对比 MLflow
+- [Neptune.ai](https://neptune.ai/) — 企业级实验管理平台
+
+### 配置管理方案对比
+
+| 工具 | 特点 | 适用场景 |
+|------|------|----------|
+| argparse | Python 内置，简单直接 | 小脚本 |
+| click/typer | 更友好的 CLI 框架 | CLI 工具 |
+| Hydra | YAML 配置 + 命令行覆盖 + 配置组合 | ML 实验 |
+| python-dotenv | 环境变量管理 | 部署配置 |
+| dynaconf | 多环境 + 多格式 | 复杂应用 |
+
+推荐阅读：
+- [Hydra 基础教程](https://hydra.cc/docs/tutorials/basic/your_first_app/simple_cli/) — 从零开始
+- [OmegaConf 文档](https://omegaconf.readthedocs.io/) — Hydra 底层使用的配置库
+- [12-Factor App 配置原则](https://12factor.net/config) — 云原生应用的配置最佳实践
+
+### MLflow vs 其他追踪工具
+
+MLflow 是开源免费的，但也有一些商业替代品值得了解：
+- **MLflow**：开源、自托管、功能全面
+- **W&B (Weights & Biases)**：云端、可视化更强、协作更好
+- **CometML**：云端、自动代码追踪
+- **TensorBoard**：专注于深度学习可视化
+
+推荐阅读：
+- [MLflow Tracking 快速入门](https://mlflow.org/docs/latest/getting-started/intro-quickstart/index.html)
+- [实验追踪工具对比](https://neptune.ai/blog/best-ml-experiment-tracking-tools) — 各工具优劣势对比
+
+---
+
 ## 📖 参考资源
 
 - [Hydra 文档](https://hydra.cc/)

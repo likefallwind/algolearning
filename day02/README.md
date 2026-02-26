@@ -190,6 +190,46 @@ make test     # 所有测试通过
 
 ---
 
+## 📖 补充阅读
+
+### 数据契约（Data Contracts）
+
+Pydantic 做的事情本质上是**数据契约**——在数据生产者和消费者之间建立明确的约定。在大型团队中，数据契约通常包括：
+- **Schema 定义**：字段名、类型、约束
+- **语义说明**：每个字段的业务含义
+- **SLA**：数据更新频率、延迟保证
+
+Pydantic v2 相比 v1 有巨大性能提升（核心用 Rust 重写），且 API 有显著变化（如 `@validator` → `@field_validator`）。
+
+推荐阅读：
+- [Pydantic v1 vs v2 迁移指南](https://docs.pydantic.dev/latest/migration/) — 了解 v2 的改动
+- [Data Contracts 概念](https://datacontract.com/) — 数据契约在企业中的应用
+- [Pandera](https://pandera.readthedocs.io/) — 另一个 DataFrame 验证框架，适合 pandas 场景
+
+### 日志 vs Print
+
+初学者常用 `print()` 调试，但生产环境必须用 `logging`：
+
+| 特性 | print | logging |
+|------|-------|---------|
+| 级别控制 | ❌ | ✅ DEBUG/INFO/WARNING/ERROR |
+| 输出位置 | 只能 stdout | 文件/控制台/远端都行 |
+| 格式化 | 手动 | 自动加时间戳、模块名 |
+| 生产可用 | ❌ | ✅ |
+
+推荐阅读：
+- [Python Logging Cookbook](https://docs.python.org/3/howto/logging-cookbook.html) — 高级日志用法
+- [structlog](https://www.structlog.org/) — 结构化日志库，适合 JSON 格式输出
+
+### 防御式编程
+
+今天作业中大量使用的**数据验证 + 异常抛出**模式就是防御式编程的核心思想——**不要信任任何外部输入**。在 ML 管道中尤其重要，因为数据质量直接影响模型质量。
+
+推荐阅读：
+- [Clean Code（代码整洁之道）](https://book.douban.com/subject/4199741/) — 第 7 章专门讲错误处理
+
+---
+
 ## 📖 参考资源
 
 - [Pydantic 文档](https://docs.pydantic.dev/)

@@ -69,6 +69,50 @@ class ModelCheckpoint(Callback):
 ```bash
 make install && make lint && make test
 ```
+---
+
+## 📖 补充阅读
+
+### 训练框架的抽象层次
+
+不同框架对训练循环的抽象层次不同：
+
+| 框架 | 抽象层次 | 灵活性 | 学习曲线 |
+|------|---------|---------|---------|
+| 纯 sklearn | 最高（`model.fit(X, y)` 一行搞定） | 低 | ⭐ |
+| 本作业的 Trainer | 中高（自定义回调） | 中 | ⭐⭐ |
+| PyTorch Lightning | 中（模块化训练循环） | 中高 | ⭐⭐⭐ |
+| 纯 PyTorch | 最低（手写训练循环） | 最高 | ⭐⭐⭐⭐ |
+
+本作业的 Trainer 设计参考了 Keras/Lightning 的回调系统，但简化了很多。在深度学习场景下，建议直接使用 PyTorch Lightning。
+
+推荐阅读：
+- [PyTorch Lightning 设计哲学](https://lightning.ai/docs/pytorch/stable/) — 了解工业级训练框架
+- [Keras Callback 文档](https://keras.io/api/callbacks/) — 回调系统的原型设计
+- [HuggingFace Trainer](https://huggingface.co/docs/transformers/main_classes/trainer) — NLP 领域最流行的训练器
+
+### 回调模式 vs 钩子模式
+
+回调（Callback）本质上是一种**观察者模式**——训练器在特定时间点通知所有已注册的回调。这个模式在软件工程中非常普遍：
+- Web 框架中的**中间件（Middleware）**
+- React 中的**生命周期钩子**
+- Git 中的 **pre-commit / post-commit 钩子**
+
+推荐阅读：
+- [设计模式：观察者模式](https://refactoringguru.cn/design-patterns/observer) — 回调系统的理论基础
+
+### Checkpoint 的持久化策略
+
+在长时间训练中，CheckPoint 策略至关重要：
+- **保存最优**：只保留验证指标最好的模型
+- **定期保存**：每 N 轮保存一次（防崩溃）
+- **保留最近 K 个**：避免磁盘空间爆炸
+- **异步保存**：保存操作不阻塞训练
+
+推荐阅读：
+- [PyTorch 模型保存最佳实践](https://pytorch.org/tutorials/beginner/saving_loading_models.html)
+
+---
 
 ## 📖 参考资源
 

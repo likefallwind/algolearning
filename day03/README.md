@@ -164,6 +164,45 @@ make install && make lint && make test
 
 ---
 
+## 📖 补充阅读
+
+### 训练-推理偏差（Training-Serving Skew）
+
+这是 ML 工程化中最危险的问题之一：训练时和推理时的特征处理不一致，导致模型效果骤降。Pipeline 正是解决这个问题的关键——把预处理和模型绑定在一起，确保一致性。
+
+常见的偏差来源：
+- 训练时做了标准化，推理时忘了
+- 训练时用了训练集统计量，推理时重新计算了
+- 特征工程代码在训练和推理服务中是两份独立实现
+
+推荐阅读：
+- [Google: Training-Serving Skew](https://developers.google.com/machine-learning/guides/rules-of-ml#training-serving_skew) — Google ML 规则 #32
+- [sklearn Pipeline 最佳实践](https://scikit-learn.org/stable/modules/compose.html#pipeline) — 官方文档
+
+### 特征存储（Feature Store）
+
+在大型 ML 系统中，特征工程的结果会被存储到**特征存储**中供多个模型共享。主流特征存储包括：
+- **Feast**：开源特征存储
+- **Tecton**：商业特征平台
+- **Hopsworks**：开源 ML 平台
+
+推荐阅读：
+- [Feast 文档](https://docs.feast.dev/) — 最流行的开源特征存储
+- [What is a Feature Store?](https://www.tecton.ai/blog/what-is-a-feature-store/) — 特征存储概念解释
+
+### sklearn 的设计哲学
+
+sklearn 的 Estimator API 设计非常值得学习：
+- **一致性**：所有模型都有 `fit/predict/transform` 接口
+- **可组合性**：Pipeline 可以任意嵌套
+- **可检查性**：`get_params()` 可以获取所有参数
+- **命名约定**：`fit` 学到的属性以 `_` 结尾（如 `coef_`）
+
+推荐阅读：
+- [sklearn API 设计论文](https://arxiv.org/abs/1309.0238) — 了解 sklearn 设计背后的思考
+
+---
+
 ## 📖 参考资源
 
 - [sklearn Pipeline 文档](https://scikit-learn.org/stable/modules/compose.html)

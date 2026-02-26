@@ -1,11 +1,20 @@
 """数据加载与预处理模块。"""
 
-from typing import Any
-
+import os
+import sys
 import numpy as np
+from sklearn.datasets import load_iris, load_wine, load_digits
+from sklearn.model_selection import train_test_split
 
 
-def load_dataset(name: str) -> dict[str, Any]:
+datasetLoaders = {
+    "iris": load_iris,
+    "wine": load_wine,
+    "digits": load_digits,
+}
+
+
+def load_dataset(name):
     """加载内置数据集。
 
     支持的数据集: "iris", "wine", "digits"
@@ -25,16 +34,23 @@ def load_dataset(name: str) -> dict[str, Any]:
     Returns:
         包含数据集信息的字典
     """
-    # TODO: 实现此函数
-    raise NotImplementedError("请实现 load_dataset 函数")
+    if name not in datasetLoaders:
+        supportedNames = ", ".join(sorted(datasetLoaders.keys()))
+        msg = f"不支持的数据集 '{name}'，支持的数据集: {supportedNames}"
+        raise ValueError(msg)
+
+    sklearnDataset = datasetLoaders[name]()
+
+    return {
+        "data": sklearnDataset.data,
+        "target": sklearnDataset.target,
+        "feature_names": list(sklearnDataset.feature_names),
+        "n_samples": int(sklearnDataset.data.shape[0]),
+        "n_features": int(sklearnDataset.data.shape[1]),
+    }
 
 
-def split_dataset(
-    data: np.ndarray,
-    target: np.ndarray,
-    test_size: float = 0.2,
-    random_state: int = 42,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def split_dataset(data, target, test_size=0.2, random_state=42):
     """将数据集分割为训练集和测试集。
 
     Args:
@@ -49,11 +65,15 @@ def split_dataset(
     Raises:
         ValueError: 如果 test_size 不在 (0, 1) 范围内
     """
-    # TODO: 实现此函数
-    raise NotImplementedError("请实现 split_dataset 函数")
+    if not 0 < test_size < 1:
+        msg = f"test_size 必须在 (0, 1) 范围内，当前值: {test_size}"
+        raise ValueError(msg)
+
+    xTrain, xTest, yTrain, yTest = train_test_split(data, target, test_size=test_size, random_state=random_state)
+    return xTrain, xTest, yTrain, yTest
 
 
-def get_dataset_summary(dataset: dict[str, Any]) -> str:
+def get_dataset_summary(dataset):
     """生成数据集摘要信息的字符串。
 
     格式: "Dataset: {n_samples} samples, {n_features} features, {n_classes} classes"
@@ -64,5 +84,7 @@ def get_dataset_summary(dataset: dict[str, Any]) -> str:
     Returns:
         摘要字符串
     """
-    # TODO: 实现此函数
-    raise NotImplementedError("请实现 get_dataset_summary 函数")
+    nSamples = dataset["n_samples"]
+    nFeatures = dataset["n_features"]
+    nClasses = len(np.unique(dataset["target"]))
+    return f"Dataset: {nSamples} samples, {nFeatures} features, {nClasses} classes"

@@ -81,6 +81,54 @@ curl -X POST http://localhost:8000/predict \
 
 ---
 
+## 📖 补充阅读
+
+### ML 系统设计思维
+
+构建完整 ML 系统不只是"把代码串起来"，还需要系统性思考：
+
+**数据飞轮**：好模型 → 好产品 → 更多用户 → 更多数据 → 更好的模型。设计系统时要考虑如何收集用户反馈形成闭环。
+
+**技术债务**：Google 著名论文 [Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html) 指出，ML 系统中真正的模型代码只占很小一部分，大量代码用于数据处理、特征工程、监控、部署等。
+
+推荐阅读：
+- [Designing Machine Learning Systems](https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/) — Chip Huyen 的经典著作
+- [ML Systems Design](https://stanford-cs329s.github.io/) — Stanford CS329S 课程
+
+### 职业发展方向
+
+掌握算法工程化后，你可以发展的方向：
+
+| 方向 | 核心技能 | 代表公司 |
+|------|---------|---------|
+| ML Engineer | 模型训练 + 部署 | Google, Meta |
+| MLOps Engineer | 平台 + 自动化 | Netflix, Uber |
+| Data Engineer | 数据管道 + 基础设施 | Airbnb, Spotify |
+| Research Engineer | 论文复现 + 工程化 | DeepMind, OpenAI |
+
+推荐阅读：
+- [ML Engineer vs Data Scientist](https://blog.ml.cmu.edu/2020/08/31/1-702/) — CMU 的对比分析
+- [Chip Huyen: ML 面试指南](https://huyenchip.com/ml-interviews-book/) — 免费电子书
+
+### 推荐书单
+
+| 书名 | 重点 | 难度 |
+|------|------|------|
+| 《机器学习系统设计》Chip Huyen | 系统设计全局观 | ⭐⭐⭐ |
+| 《Reliable ML》Cathy Chen 等 | 可靠性和运维 | ⭐⭐⭐⭐ |
+| 《Fluent Python》Luciano Ramalho | Python 高级用法 | ⭐⭐⭐ |
+| 《Clean Code》Robert C. Martin | 代码规范 | ⭐⭐ |
+| 《The Pragmatic Programmer》| 工程师成长 | ⭐⭐ |
+
+### 推荐在线资源
+
+- [Made With ML](https://madewithml.com/) — 最好的免费 MLOps 教程
+- [Full Stack Deep Learning](https://fullstackdeeplearning.com/) — 深度学习全栈课程
+- [MLOps Community](https://mlops.community/) — MLOps 社区和播客
+- [Awesome MLOps](https://github.com/visenger/awesome-mlops) — MLOps 资源汇总
+
+---
+
 ## 📖 参考资源
 
 - [MLOps 成熟度模型](https://ml-ops.org/content/mlops-principles)

@@ -36,7 +36,7 @@ class SimpleClassifier:
         self._model = _MODEL_REGISTRY[model_type](**kwargs)
         self._is_fitted = False
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "SimpleClassifier":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "SimpleClassifier":  # noqa: N803
         """训练模型。
 
         Args:
@@ -50,7 +50,7 @@ class SimpleClassifier:
         self._is_fitted = True
         return self
 
-    def predict(self, X: np.ndarray) -> np.ndarray:
+    def predict(self, X: np.ndarray) -> np.ndarray:  # noqa: N803
         """使用训练好的模型进行预测。
 
         Args:
@@ -68,7 +68,7 @@ class SimpleClassifier:
         result: np.ndarray = self._model.predict(X)
         return result
 
-    def score(self, X: np.ndarray, y: np.ndarray) -> float:
+    def score(self, X: np.ndarray, y: np.ndarray) -> float:  # noqa: N803
         """计算模型准确率。
 
         Args:

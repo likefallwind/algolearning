@@ -56,6 +56,47 @@ results = cross_validate(
 ```bash
 make install && make lint && make test
 ```
+---
+
+## 📖 补充阅读
+
+### 指标选择的哲学
+
+没有"最好"的评估指标，选择指标本质上是在表达**业务目标**：
+
+| 业务场景 | 首选指标 | 原因 |
+|---------|---------|------|
+| 垃圾邮件过滤 | Precision | 误报代价高（正常邮件被删） |
+| 疾病筛查 | Recall | 漏诊代价高（错过病人） |
+| 推荐系统 | NDCG / MAP | 排序质量比分类更重要 |
+| 欺诈检测 | AUC-PR | 类别极度不均衡 |
+
+推荐阅读：
+- [Google ML Crash Course: Classification](https://developers.google.com/machine-learning/crash-course/classification) — 指标选择指南
+- [sklearn 评估指标全览](https://scikit-learn.org/stable/modules/model_evaluation.html) — 每种指标的数学定义
+
+### 离线评估 vs 在线评估
+
+今天学的都是**离线评估**——用历史数据评估。但在生产中，还需要**在线评估**：
+- **A/B Testing**：真实用户流量对比（Day 14 会学）
+- **影子模式（Shadow Mode）**：新模型同时运行但不影响结果
+- **交叉对比**：线上指标 vs 离线指标是否一致
+
+推荐阅读：
+- [Netflix 的 A/B 测试实践](https://netflixtechblog.com/what-is-an-a-b-test-b08cc1b57962) — 业界标杆
+- [关于模型评估的常见误区](https://machinelearningmastery.com/failure-of-accuracy-for-imbalanced-class-distributions/) — 为什么 Accuracy 可能是个陷阱
+
+### 公平性指标
+
+现代 ML 系统还需要关注**公平性**——模型是否对不同群体有偏见：
+- **Demographic Parity**：各群体获得正向预测的比例应相同
+- **Equalized Odds**：各群体的 TPR/FPR 应相同
+
+推荐阅读：
+- [Fairlearn 文档](https://fairlearn.org/) — 微软开源的公平性工具包
+- [Google What-If Tool](https://pair-code.github.io/what-if-tool/) — 可视化模型公平性
+
+---
 
 ## 📖 参考资源
 

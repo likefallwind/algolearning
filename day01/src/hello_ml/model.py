@@ -1,8 +1,17 @@
 """模型封装模块。"""
 
-from typing import Any
-
+import json
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
 import numpy as np
+
+
+modelRegistry = {
+    "logistic_regression": LogisticRegression,
+    "random_forest": RandomForestClassifier,
+    "svm": SVC,
+}
 
 
 class SimpleClassifier:
@@ -15,7 +24,7 @@ class SimpleClassifier:
         >>> accuracy = clf.score(X_test, y_test)
     """
 
-    def __init__(self, model_type: str = "logistic_regression", **kwargs: Any) -> None:
+    def __init__(self, model_type="logistic_regression", **kwargs):
         """初始化分类器。
 
         支持的 model_type:
@@ -30,12 +39,16 @@ class SimpleClassifier:
         Raises:
             ValueError: 如果 model_type 不在支持列表中
         """
-        # TODO: 实现此方法
-        # 提示: 根据 model_type 创建对应的 sklearn 模型
-        # 提示: 需要一个标志位记录模型是否已训练
-        raise NotImplementedError("请实现 __init__ 方法")
+        if model_type not in modelRegistry:
+            supportedTypes = ", ".join(sorted(modelRegistry.keys()))
+            msg = f"不支持的模型类型 '{model_type}'，支持的类型: {supportedTypes}"
+            raise ValueError(msg)
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "SimpleClassifier":
+        self.model_type = model_type
+        self._model = modelRegistry[model_type](**kwargs)
+        self._isFitted = False
+
+    def fit(self, X, y):
         """训练模型。
 
         Args:
@@ -45,10 +58,11 @@ class SimpleClassifier:
         Returns:
             self，以支持链式调用
         """
-        # TODO: 实现此方法
-        raise NotImplementedError("请实现 fit 方法")
+        self._model.fit(X, y)
+        self._isFitted = True
+        return self
 
-    def predict(self, X: np.ndarray) -> np.ndarray:
+    def predict(self, X):
         """使用训练好的模型进行预测。
 
         Args:
@@ -60,10 +74,13 @@ class SimpleClassifier:
         Raises:
             RuntimeError: 如果模型尚未训练
         """
-        # TODO: 实现此方法
-        raise NotImplementedError("请实现 predict 方法")
+        if not self._isFitted:
+            msg = "模型尚未训练，请先调用 fit() 方法"
+            raise RuntimeError(msg)
+        result = self._model.predict(X)
+        return result
 
-    def score(self, X: np.ndarray, y: np.ndarray) -> float:
+    def score(self, X, y):
         """计算模型准确率。
 
         Args:
@@ -76,5 +93,8 @@ class SimpleClassifier:
         Raises:
             RuntimeError: 如果模型尚未训练
         """
-        # TODO: 实现此方法
-        raise NotImplementedError("请实现 score 方法")
+        if not self._isFitted:
+            msg = "模型尚未训练，请先调用 fit() 方法"
+            raise RuntimeError(msg)
+        result = self._model.score(X, y)
+        return result

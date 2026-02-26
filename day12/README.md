@@ -54,6 +54,50 @@ make install && make lint && make test
 docker-compose up -d  # 启动监控栈
 # 访问 Grafana: http://localhost:3000
 ```
+---
+
+## 📖 补充阅读
+
+### 可观测性的三大支柱
+
+现代系统监控不仅仅是"看指标"，而是**可观测性（Observability）**的完整体系：
+
+| 支柱 | 工具 | 解决的问题 |
+|------|------|-----------|
+| **指标（Metrics）** | Prometheus, Datadog | "系统现在怎么样？" |
+| **日志（Logs）** | ELK Stack, Loki | "出了什么问题？" |
+| **追踪（Traces）** | Jaeger, Zipkin | "请求经过了哪些环节？" |
+
+ML 系统还需要第四个支柱：**数据监控**——输入数据分布是否在预期范围内。
+
+推荐阅读：
+- [Google SRE Book](https://sre.google/sre-book/monitoring-distributed-systems/) — 监控的圣经
+- [OpenTelemetry](https://opentelemetry.io/) — 统一的可观测性标准
+
+### ML 监控的特殊挑战
+
+传统软件监控关注的是"代码有没有 Bug"，ML 监控还要关注：
+- **数据漂移**：输入分布变化（如用户画像变化）
+- **概念漂移**：特征和标签的关系变化（如疫情改变消费习惯）
+- **模型退化**：上线一段时间后效果逐渐下降
+- **反馈延迟**：有些场景下真实标签要几周后才能获得
+
+推荐阅读：
+- [Evidently AI](https://www.evidentlyai.com/) — 开源的 ML 监控和数据质量工具
+- [NannyML](https://www.nannyml.com/) — 无需真实标签的性能估计工具
+- [Whylogs](https://whylabs.ai/whylogs) — 轻量级数据日志库
+
+### PSI 和 KS 检验的直觉
+
+- **KS 检验（Kolmogorov-Smirnov）**：比较两个分布的最大差距点，p-value 小于阈值表示分布不同
+- **PSI（Population Stability Index）**：将数据分桶后，比较每个桶中两个分布的比例变化
+
+PSI 更稳定，适合生产监控；KS 更灵敏，适合严格的统计检验。
+
+推荐阅读：
+- [PSI 原理详解](https://mwburke.github.io/data%20science/2018/04/29/population-stability-index.html) — 含数学推导和代码
+
+---
 
 ## 📖 参考资源
 

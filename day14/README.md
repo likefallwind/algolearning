@@ -71,6 +71,53 @@ def is_significant(
 ```bash
 make install && make lint && make test
 ```
+---
+
+## 📖 补充阅读
+
+### A/B Testing 的常见陷阱
+
+A/B 测试看似简单，实际暗藏陷阱：
+- **Peeking Problem**：还没到统计显著就提前看结果并做决策
+- **Multiple Testing**：同时测太多指标，增加假阳性
+- **Network Effect**：用户之间互相影响（如社交网络）
+- **Novelty Effect**：新功能因为"新鲜感"获得更多点击
+- **样本量不足**：效果小时需要更大的样本量
+
+推荐阅读：
+- [Evan Miller: A/B Testing 常见错误](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) — 经典文章
+- [A/B Testing 样本量计算器](https://www.evanmiller.org/ab-testing/sample-size.html) — 确定需要多少样本
+
+### 多臂老虎机（Multi-Armed Bandit）
+
+传统 A/B Testing 需要等测试结束才能得出结论。MAB 算法可以**边测试边优化**：
+- **Epsilon-Greedy**：大部分流量给当前最优，少量探索
+- **Thompson Sampling**：基于贝叶斯后验概率采样
+- **UCB（Upper Confidence Bound）**：选择置信上界最大的
+
+MAB 特别适合需要快速迭代的场景（如推荐系统）。
+
+推荐阅读：
+- [Bandit Algorithms 入门](https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/) — Lilian Weng 的博客
+- [Google 的 Bayesian A/B Testing](https://www.dynamicyield.com/lesson/bayesian-testing/) — 贝叶斯方法 vs 频率方法
+
+### Feature Flags
+
+A/B Testing 的基础设施是 Feature Flag（功能开关）——通过配置控制某个功能对哪些用户可见：
+
+```python
+if feature_flags.is_enabled("new_model_v2", user_id=user.id):
+    prediction = model_v2.predict(features)
+else:
+    prediction = model_v1.predict(features)
+```
+
+主流 Feature Flag 工具：LaunchDarkly, Unleash, Flagsmith
+
+推荐阅读：
+- [Feature Flags 最佳实践](https://martinfowler.com/articles/feature-toggles.html) — Martin Fowler 的经典文章
+
+---
 
 ## 📖 参考资源
 
