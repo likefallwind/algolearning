@@ -1,0 +1,45 @@
+# TODO: 实现 GitHub Actions CI 流水线
+#
+# 触发条件: push, pull_request
+#
+# Jobs:
+#   lint:
+#     - checkout 代码
+#     - 安装 Python 3.11
+#     - 安装依赖
+#     - 运行 make lint
+#
+#   test:
+#     - checkout 代码
+#     - 安装 Python 3.11
+#     - 安装依赖
+#     - 运行 make test
+#
+#   quality-gate:
+#     needs: [lint, test]
+#     - 运行 make quality-gate
+#
+# 提示: 参考 README.md 中的示例
+
+name: ML CI
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: 完成 lint job
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: 完成 test job
+
+  quality-gate:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: 完成 quality-gate job

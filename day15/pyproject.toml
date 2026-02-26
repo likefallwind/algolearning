@@ -1,0 +1,29 @@
+[project]
+name = "mlops-pipeline"
+version = "0.1.0"
+description = "Day 15 - 端到端 MLOps 流水线"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "pandas>=2.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "pydantic>=2.0",
+    "joblib>=1.3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "httpx>=0.24", "ruff>=0.4", "mypy>=1.0"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+[tool.mypy]
+python_version = "3.11"
+disallow_untyped_defs = true
+[tool.pytest.ini_options]
+testpaths = ["tests"]
