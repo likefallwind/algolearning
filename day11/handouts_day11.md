@@ -16,15 +16,57 @@
 
 ```python
 import asyncio
+import time
 from collections import deque
 
 class DynamicBatcher:
-    """将多个独立请求合并为一个批次处理。"""
+    """将多个独立并发请求合并为一个批次处理的核心逻辑。"""
     
     def __init__(self, model, max_batch_size=32, max_wait_ms=10):
+        self.model = model
         self.queue = deque()
         self.max_batch_size = max_batch_size
-        self.max_wait_ms = max_wait_ms
+        self.max_wait_ms = max_wait_ms / 1000.0  # 毫秒转换为秒
+        # 启动一个后台异步任务，专门负责消费队列进行批处理
+        self._task = asyncio.create_task(self._process_loop())
+        
+    async def process_request(self, params):
+        """客户端调用的接口：将单条请求放入队列，并异步等待属于自己的结果"""
+        future = asyncio.Future()
+        self.queue.append((params, future))
+        return await future  # 在这里挂起，直到后台循环把结果填入 future
+        
+    async def _process_loop(self):
+        """后台运行的死循环：不断从队列里取数据、攒批次、送入模型并派发结果"""
+        while True:
+            if not self.queue:
+                await asyncio.sleep(0.001)  # 队列为空时稍微让出 CPU
+                continue
+                
+            batch_params = []
+            futures = []
+            start_time = time.time()
+            
+            # 攒批次的两个触发条件：1. 没达到最大批次大小 而且 2. 没超时
+            while len(batch_params) < self.max_batch_size:
+                if time.time() - start_time >= self.max_wait_ms:
+                    break  # 超时了，即使只有两三个请求，也不能再等了
+                    
+                if self.queue:
+                    req_params, req_future = self.queue.popleft()
+                    batch_params.append(req_params)
+                    futures.append(req_future)
+                else:
+                    await asyncio.sleep(0.001)  # 等待新请求加入
+            
+            # 如果成功攒够了一批（无论是达到数量还是超时）
+            if batch_params:
+                # 【核心】：将这一小批数据送给模型一次性预测，利用 GPU 向量化并行的优势！
+                batch_results = self.model.predict_batch(batch_params) 
+                
+                # 将预测结果分别还给原本处于等待状态的各个请求
+                for future, result in zip(futures, batch_results):
+                    future.set_result(result)
 ```
 
 ### 2. LRU 缓存
@@ -34,15 +76,55 @@ class DynamicBatcher:
 **优势**：命中缓存的请求可以达到微秒级响应，极大降低了平均延迟和服务器负载。Python 标准库的 `functools.lru_cache` 提供了非常简便的内存缓存实现。需要注意的是，缓存 Key 的设计必须唯一且能精确映射输入特征（通常对特征序列取 Hash 值）。
 
 ```python
-from functools import lru_cache
+import time
 import hashlib
+from functools import lru_cache
 
+# 模拟一个非常耗时的模型推理过程
+def expensive_model_predict(features: list) -> int:
+    print(f"  [模型计算中...] 正在处理特征: {features}")
+    time.sleep(1)  # 模拟推理耗时 1 秒
+    return sum(features)  # 假装这是预测结果
+
+# 1. 设计缓存 Key
+# 输入特征通常是 list 或 dict，而离散的缓存字典要求 Key 必须是可哈希的（str 或 tuple）。
+# 对于可能很长或者有微小浮点数差异的特征序列，将其转换为固定长度的 Hash 字符串是个好习惯。
 def get_cache_key(features: tuple[float, ...]) -> str:
     return hashlib.md5(str(features).encode()).hexdigest()
 
+# 2. 挂载 LRU 缓存装饰器
+# maxsize=1000 表示内存里最多存 1000 条结果，满了就会把最旧未访问的数据踢掉。
 @lru_cache(maxsize=1000)
 def cached_predict(features_hash: str, features: tuple) -> int:
-    return model.predict([list(features)])[0]
+    # 只有当 features_hash 不在缓存里时，才会真正进入这个函数执行
+    return expensive_model_predict(list(features))
+
+# ====== 使用示例 ======
+def api_endpoint(features: list):
+    """模拟一个 API 接口的处理逻辑"""
+    print(f"收到请求，输入特征: {features}")
+    
+    start_time = time.time()
+    
+    # 将 list 转为 tuple，因为 tuple 才是安全的不可变对象（Immutable），可以参与生成 hash
+    features_tuple = tuple(features)
+    f_hash = get_cache_key(features_tuple)
+    
+    # 调用带有缓存的函数
+    result = cached_predict(f_hash, features_tuple)
+    
+    cost_time = time.time() - start_time
+    print(f"返回结果: {result} | 耗时: {cost_time:.4f} 秒\n")
+
+if __name__ == "__main__":
+    # 第一次请求 [1, 2, 3]，没有缓存，需要真实计算（耗时 1 秒）
+    api_endpoint([1, 2, 3])
+    
+    # 不同的请求 [4, 5, 6]，没有缓存，需要真实计算（耗时 1 秒）
+    api_endpoint([4, 5, 6])
+    
+    # 第二次请求 [1, 2, 3]，此时缓存命中！直接从内存返回结果（耗时 0.0000 秒级）
+    api_endpoint([1, 2, 3])
 ```
 
 ### 3. ONNX Runtime 加速
