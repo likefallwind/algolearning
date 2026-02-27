@@ -10,6 +10,8 @@
 
 ### 1. FastAPI 基础
 
+**FastAPI** 是一款现代、极速的 Web 框架，专门基于 Python 类型提示（Type Hints）构建 API。在机器学习模型部署场景中，它因具备自动化的 Pydantic 数据验证和比肩 Node.js / Go 的协程性能，成为了目前业界最主流的选择之一。
+
 ```python
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
@@ -34,37 +36,97 @@ async def predict(request: PredictionRequest):
 
 ### 2. API 设计最佳实践
 
-- **健康检查接口**：`GET /health` — 用于负载均衡器探测
-- **API 版本化**：`/api/v1/predict`
-- **错误响应统一格式**：`{"error": "message", "code": 400}`
-- **输入验证**：Pydantic 自动校验请求体
-
-### 3. 异步处理
+构建生产级模型服务时，遵守以下最佳实践非常重要：
+- **健康检查接口**：`GET /health` — 用于负载均衡器（如 K8s、Nginx）探测服务是否存活
+- **API 版本化**：`/api/v1/predict` — 保证未来接口大更新时，老旧调用方不受影响
+- **错误响应统一格式**：`{"error": "message", "code": 400}` — 避免抛出原始堆栈，方便调用方解析
+- **输入验证**：基于 Pydantic — 拦截非法格式（如传错数据类型），以 "Fail fast" 保护后端模型
 
 ```python
+from fastapi.responses import JSONResponse
+from pydantic import Field
+
+# 1. 健康检查
+@app.get("/health", tags=["System"])
+def health_check():
+    return {"status": "healthy", "service": "model_prediction"}
+
+# 4. 增强输入验证
+class PredictRequestV1(BaseModel):
+    features: list[float] = Field(..., description="输入用于预测的数值特征列表")
+    threshold: float = Field(0.5, ge=0.0, le=1.0, description="置信度阈值")
+
+# 2. 版本化接口
+@app.post("/api/v1/predict", tags=["Prediction"])
+def predict_v1(request: PredictRequestV1):
+    try:
+        if not request.features:
+            raise ValueError("特征列表不能为空")
+        result = model.predict([request.features])
+        return {"prediction": int(result[0]), "confidence": 0.95}
+    except ValueError as e:
+        # 3. 错误统一响应
+        return JSONResponse(status_code=400, content={"error": str(e), "code": 400})
+```
+
+### 3. 并发与异步处理 (`async`/`await`)
+
+模型服务中经常遭遇两类性能瓶颈，针对它们有不同的并发解决思路。
+
+#### 概念区分：`async` 与 `await`
+- `async`：修饰一个函数，声明其内部可能包含耗时等待。它就像餐厅贴出了“支持手机微信扫码点餐”的通告。
+- `await`：**真正让出 CPU 的开关**。当程序遇到 `await` 去获取网络或文件数据时，会将控制权交还事件循环，此时 FastAPI 可以去处理其他并发请求。这就像顾客扫完了码不去前台死等着排队，不强行霸占服务员的时间。
+
+#### 场景 A：网络等 I/O 密集任务（使用 `async`）
+如果你的接口需要去数据库查询或从外部 Feature Store 拉取特征，这时使用 `await` 让出等待时间极其重要。
+
+```python
+import httpx
+
+@app.post("/predict/async")
+async def predict_with_external_features(user_id: int):
+    # 使用协程客户端发起异步网络请求
+    async with httpx.AsyncClient() as client:
+        # 遇到 await，让出主线程控制权。FastAPI 趁机服务其他请求。
+        response = await client.get(f"http://feature-store/api/users/{user_id}")
+        data = response.json()
+        
+    features = data.get("features", [])
+    pred = model.predict([features]) # 拿回数据后，再进行计算
+    return {"user_id": user_id, "prediction": int(pred[0])}
+```
+
+#### 场景 B：模型计算等 CPU 密集任务（普通的 `def` 与批量推理）
+诸如 Sklearn 等普通模型计算**是不能被 `await` 中断的**！若强行把它放在 `async def` 里，它会死死卡住主线程。正确做法是使用普通的 `def`，让 FastAPI 自动分配到内部线程池运行。
+面对高吞吐需求时，将循环逐条预测，改为多条数据合并为一个矩阵运算的**批量预测**：
+
+```python
+import numpy as np
+
 @app.post("/predict/batch")
-async def batch_predict(requests: list[PredictionRequest]):
-    """批量预测，适合大量请求场景。"""
-    results = []
-    for req in requests:
-        pred = model.predict([req.features])
-        results.append(int(pred[0]))
-    return {"predictions": results}
+def batch_predict(requests: list[PredictionRequest]):
+    """批量预测：避免 for 循环浪费，发挥底层 C 级向量化计算优势"""
+    # 将大量请求直接合成 Numpy 矩阵
+    features_matrix = np.array([req.features for req in requests])
+    preds = model.predict(features_matrix)
+    return {"predictions": [int(p) for p in preds]}
 ```
 
 ---
 
 ## 📖 补充阅读
 
-### REST API 设计原则
+### REST API 与模型部署
 
-REST 不只是"用 HTTP 传 JSON"，它有一套成熟的设计原则：
-- **资源导向**：URL 代表资源（名词），HTTP 方法代表操作（动词）
-- **无状态**：每个请求携带所有必需信息，服务器不存储会话
-- **统一接口**：GET 读取、POST 创建、PUT 更新、DELETE 删除
-- **版本化**：`/api/v1/predict` 或 Header 中 `Accept-Version: v1`
+**如何把“实验室里的模型”变成“工程上可用的产品服务”？** REST（Representational State Transfer，表述性状态转移）API 原则便是充当这两者间的核心桥梁。通过把模型包装成 REST API，不管是前端界面、手机端还是后端系统，都可以不受语言限制，直接通过标准 HTTP 请求交互数据。
 
-但 ML 推理 API 通常只需要 `POST /predict`，不需要完整的 RESTful 设计。更重要的是**延迟、吞吐量和错误处理**。
+**REST 核心设计原则：**
+- **资源导向**：URL 代表资源实体（如 `/users`），只用名词，不能包含动词操作。
+- **动作控制**：利用一致的 HTTP 动词表达意图（GET 查、POST 增、PUT/PATCH 改、DELETE 删）。
+- **无状态转移**：每次请求互相独立并自带认证或路由参数，服务器不强制记忆客户端的长期会话状态。这也确保了 API 能无痛水平扩容到数百台服务器集群中。
+
+**ML 领域的特殊性**：
+标准的模型预测任务并没有典型的持久化“资源”（算出来的结果直接丢回网络供使用即可）。但业界依旧贴合 REST 精神，使用类似 `POST /predict` 处理推理：通过发 POST 传递大量的特征参数来“创造”一条计算结果，这就无需拘泥于严苛死板的 REST 教条。在此场景下，系统**并发延迟**与**极速容错机制（Fail Fast）** 往往远比极致的 URL 资源设计重要。
 
 推荐阅读：
 - [REST API 设计最佳实践](https://restfulapi.net/) — REST 设计完整指南
