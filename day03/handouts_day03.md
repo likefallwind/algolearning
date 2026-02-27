@@ -31,6 +31,9 @@
 
 ### 2. sklearn Pipeline 核心概念
 
+**什么是 Pipeline（流水线）？**
+我们可以把它想象成工厂里的自动化生产线。以往你需要手动一步步清洗数据、转换特征、训练模型，现在你可以把“数据处理工具”和“机器学习模型”像车厢一样首尾相连拼接起来。流水线建好后，你只需在入口投入原始数据，它就能自动跑完所有工序并直接输出最后的预测结果。
+
 ```python
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -53,13 +56,23 @@ preprocessor = ColumnTransformer([
 ])
 ```
 
-**Pipeline 的核心规则**：
-- 除最后一步外，所有步骤必须实现 `fit` + `transform` （即是 Transformer）
-- 最后一步可以是 Estimator（只有 `fit`）
-- 调用 `pipeline.fit()` 会依次 `fit_transform` 每步，最后 `fit` 最后一步
-- 调用 `pipeline.predict()` 会依次 `transform` 每步，最后 `predict`
+**如何使用 Pipeline？**
+使用起来可以用三步概括：
+1. **组装**：用列表的形式 `[("步骤名1", 预处理工具), ("步骤名2", 算法模型)]` 搭建流水线。
+2. **训练**：只需要对整个流水线调用一次 `pipeline.fit(X_train, y_train)`，流水线就会自动让数据依次穿过前面的每个转换工序，最后喂给算法模型进行训练。
+3. **预测**：使用时也只调用一次 `pipeline.predict(X_test)`，它会自动按之前的规则转换测试数据并做出精确预测，再也不用担心“测试前忘了做某个数据转化”。
+
+**内部运转的核心规则**：
+- 除最后一步外，前面所有的工序必须是能够修改数据的**转换器组件**（即代码必须要具备应对学习的 `fit` 和应对转换的 `transform` 能力）。
+- 最后一步通常是**算法模型**（只需具备 `fit` 训练 和 `predict` 预测能力即可）。
 
 ### 3. 自定义 Transformer
+
+**什么是 Transformer（转换器）？**
+在 sklearn 的世界里，凡是可以把数据“变一个样子”的组件，都叫 Transformer（比如：专门把数字变成标准化的 `StandardScaler`、专门把文字类别变成 One-Hot 编码的 `OneHotEncoder`）。它们的核心特征就是一定拥有可以转换数据的 `.transform()` 方法。
+
+**为什么要“自定义” Transformer？**
+官方提供的工具只能做通用的标准数学处理。但在真实业务中，你经常需要加入**企业特有的业务逻辑**，比如“把大于99的值截断裁切”、“从身份证号码字符串里提取出年龄”、“利用正则清洗乱码文本”等。为了让这些个性化的逻辑也能无缝无感地接入上面讲的 Pipeline 自动化流水线，你就必须自己手动编写一个 Transformer 类。
 
 ```python
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -105,46 +118,34 @@ importances = pd.Series(
 
 ## 📖 补充阅读
 
-### 训练-推理偏差（Training-Serving Skew）
+### 1. 避免数据泄露（Data Leakage）的核心武器
 
-这是 ML 工程化中最危险的问题之一：训练时和推理时的特征处理不一致，导致模型效果骤降。Pipeline 正是解决这个问题的关键——把预处理和模型绑定在一起，确保一致性。
+数据泄露是指在训练模型时，不小心让模型提前“看到”了测试集或测试环境的信息，导致模型在测试集上表现极好（得分虚高），上线后却一塌糊涂。
+比如：如果你先把**整个完整的数据集**都做了标准化（算出了全局平均值），然后再拆分训练集和测试集，这就是最典型的数据泄露——因为测试集的数据悄悄混入了全局平均值中，被模型提前知晓了。
 
-常见的偏差来源：
-- 训练时做了标准化，推理时忘了
-- 训练时用了训练集统计量，推理时重新计算了
-- 特征工程代码在训练和推理服务中是两份独立实现
+**Pipeline 的价值**：当你把标准化这类的步骤放进 Pipeline 后，如果我们用它来做交叉验证 `cross_val_score(pipeline, X, y)`，Pipeline 会严谨地确保**每一次训练时，数据转换器仅仅只使用当前的那一份训练折数据来计算统计规则**，从根本机制上杜绝了数据泄露问题。
 
-推荐阅读：
-- [Google: Training-Serving Skew](https://developers.google.com/machine-learning/guides/rules-of-ml#training-serving_skew) — Google ML 规则 #32
-- [sklearn Pipeline 最佳实践](https://scikit-learn.org/stable/modules/compose.html#pipeline) — 官方文档
+- [Data Leakage and Pipeline (Kaggle教程)](https://www.kaggle.com/code/alexisbcook/data-leakage)
 
-### 特征存储（Feature Store）
+### 2. 玩转 ColumnTransformer 处理复杂表格
 
-在大型 ML 系统中，特征工程的结果会被存储到**特征存储**中供多个模型共享。主流特征存储包括：
-- **Feast**：开源特征存储
-- **Tecton**：商业特征平台
-- **Hopsworks**：开源 ML 平台
+前面的代码里我们给出了一个小段的 `ColumnTransformer` 用法。但在实际项目中，从数据库拉出来的数据表往往多达几十个特征列，不仅包含文本、日期、类别，还有各种类型的数值等。在这个环节官方提供了一个极其精彩的高级示例，展示了如何完美组装多条并行的 Pipeline 管道专门对付这些极其混杂的异构表格数据。
 
-推荐阅读：
-- [Feast 文档](https://docs.feast.dev/) — 最流行的开源特征存储
-- [What is a Feature Store?](https://www.tecton.ai/blog/what-is-a-feature-store/) — 特征存储概念解释
+- [ColumnTransformer 处理异构数据的官方示例](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html)
 
-### sklearn 的设计哲学
+### 3. 怎么排查长长流水线里的 Bug？
 
-sklearn 的 Estimator API 设计非常值得学习：
-- **一致性**：所有模型都有 `fit/predict/transform` 接口
-- **可组合性**：Pipeline 可以任意嵌套
-- **可检查性**：`get_params()` 可以获取所有参数
-- **命名约定**：`fit` 学到的属性以 `_` 结尾（如 `coef_`）
+想象一下你的 Pipeline 里疯狂塞满了十几个预处理清洗步骤，如果在第五步发生了数值溢出或者类型错误，该怎样抓取中间细节分析呢？sklearn 允许你直接提取流水线里的任何一个步骤：
+- 可以使用 `pipeline.named_steps['步骤起的名字']` 直接单独抽取出那一个特定的 Transformer，看看它内部到底转换生成了什么（比如看看 StandardScaler 究竟算出了什么平均值）。
+- 在 Jupyter Notebook 里，你可以加上一句神奇的代码： `sklearn.set_config(display="diagram")`，这样就能自动把深奥抽象的代码流水线渲染成非常直观美丽的交互式架构图。
 
-推荐阅读：
-- [sklearn API 设计论文](https://arxiv.org/abs/1309.0238) — 了解 sklearn 设计背后的思考
+- [Visualizing sklearn Pipelines (官方提供的图解渲染文档)](https://scikit-learn.org/stable/modules/compose.html#visualizing-composite-estimators)
 
 ---
 
 ## 📖 参考资源
 
-- [sklearn Pipeline 文档](https://scikit-learn.org/stable/modules/compose.html)
-- [自定义 Transformer 教程](https://scikit-learn.org/stable/developers/develop.html)
-- [ColumnTransformer 文档](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html)
+- [sklearn Pipeline 官方文档](https://scikit-learn.org/stable/modules/compose.html)
+- [自定义 Transformer 开发者教程](https://scikit-learn.org/stable/developers/develop.html)
+- [ColumnTransformer 官方文档](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html)
 
