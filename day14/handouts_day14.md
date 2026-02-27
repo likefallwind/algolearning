@@ -57,22 +57,6 @@ def is_significant(
 
 ---
 
-## 📝 作业要求
-
-#### 1. `src/ab_testing/router.py` — 流量路由器
-#### 2. `src/ab_testing/collector.py` — 指标收集器
-#### 3. `src/ab_testing/analyzer.py` — 统计分析器
-#### 4. 测试验证流量分配均匀性和统计检验正确性
-
----
-
-## ✅ 验收标准
-
-```bash
-make install && make lint && make test
-```
----
-
 ## 📖 补充阅读
 
 ### A/B Testing 的常见陷阱
@@ -123,3 +107,4 @@ else:
 
 - [A/B Testing 统计学基础](https://www.evanmiller.org/ab-testing/)
 - [scipy.stats 文档](https://docs.scipy.org/doc/scipy/reference/stats.html)
+

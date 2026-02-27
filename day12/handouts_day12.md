@@ -38,24 +38,6 @@ def detect_drift(reference_data, current_data, threshold=0.05):
 
 ---
 
-## 📝 作业要求
-
-#### 1. `src/monitoring/metrics.py` — Prometheus 指标定义
-#### 2. `src/monitoring/drift.py` — 数据漂移检测器
-#### 3. `docker-compose.yml` — Prometheus + Grafana 部署
-#### 4. `grafana/dashboard.json` — Grafana 仪表盘配置
-
----
-
-## ✅ 验收标准
-
-```bash
-make install && make lint && make test
-docker-compose up -d  # 启动监控栈
-# 访问 Grafana: http://localhost:3000
-```
----
-
 ## 📖 补充阅读
 
 ### 可观测性的三大支柱
@@ -103,3 +85,4 @@ PSI 更稳定，适合生产监控；KS 更灵敏，适合严格的统计检验�
 
 - [Prometheus Python Client](https://github.com/prometheus/client_python)
 - [Grafana 文档](https://grafana.com/docs/)
+

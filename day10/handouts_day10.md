@@ -50,25 +50,6 @@ services:
 
 ---
 
-## 📝 作业要求
-
-#### 1. `Dockerfile` — 多阶段构建
-#### 2. `docker-compose.yml` — 本地开发编排
-#### 3. `docker-compose.test.yml` — 测试环境编排
-#### 4. `.dockerignore` — 排除不需要的文件
-
----
-
-## ✅ 验收标准
-
-```bash
-docker build -t ml-api .
-docker-compose up -d
-curl http://localhost:8000/health
-make test  # 容器内测试也通过
-```
----
-
 ## 📖 补充阅读
 
 ### 容器镜像优化技巧
@@ -115,3 +96,4 @@ Docker 解决了"单机环境一致性"的问题，但生产中还需要：
 
 - [Dockerfile 最佳实践](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [Docker Compose 文档](https://docs.docker.com/compose/)
+
