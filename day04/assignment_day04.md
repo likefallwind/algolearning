@@ -32,12 +32,14 @@ class ExperimentRunner:
         """加载配置 → 设置种子 → 加载数据 → 训练 → 评估 → 记录"""
 ```
 
+#### 5. 额外: 运行实验后用 mlflow ui 查看结果
+
 ---
 
 ## ✅ 验收标准
 
 ```bash
 make install && make lint && make test
-# 额外: 运行实验后用 mlflow ui 查看结果
+
 ```
 
