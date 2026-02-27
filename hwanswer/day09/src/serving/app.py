@@ -5,10 +5,17 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
 from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
+
+from serving.schemas import (
+    BatchPredictionRequest,
+    BatchPredictionResponse,
+    HealthResponse,
+    PredictionRequest,
+    PredictionResponse,
+)
 
 app = FastAPI(title="ML Inference API")
 
@@ -17,47 +24,28 @@ _iris = load_iris()
 _model = RandomForestClassifier(n_estimators=100, random_state=42)
 _model.fit(_iris.data, _iris.target)
 
-
-class PredictRequest(BaseModel):
-    """单条预测请求。"""
-    features: list[float]
-
-
-class PredictResponse(BaseModel):
-    """单条预测响应。"""
-    prediction: int
-    model_version: str = "v1.0.0"
-
-
-class BatchPredictRequest(BaseModel):
-    """批量预测请求。"""
-    instances: list[list[float]]
-
-
-class BatchPredictResponse(BaseModel):
-    """批量预测响应。"""
-    predictions: list[int]
-    model_version: str = "v1.0.0"
-
-
-class HealthResponse(BaseModel):
-    """健康检查响应。"""
-    status: str
-    model_version: str = "v1.0.0"
-
-
 @app.get("/health", response_model=HealthResponse)
-async def health_check() -> dict[str, str]:
+async def health_check() -> dict[str, Any]:
     """健康检查。"""
-    return {"status": "healthy", "model_version": "v1.0.0"}
+    return {"status": "healthy", "model_loaded": True, "model_version": "v1.0.0"}
 
 
-@app.post("/predict", response_model=PredictResponse)
-async def predict(request: PredictRequest) -> dict[str, Any]:
+@app.post("/predict", response_model=PredictionResponse)
+async def predict(request: PredictionRequest) -> dict[str, Any]:
     """单条预测。"""
-    features = np.array(request.features).reshape(1, -1)
-    prediction = int(_model.predict(features)[0])
-    return {"prediction": prediction, "model_version": "v1.0.0"}
+    try:
+        features = np.array(request.features).reshape(1, -1)
+        prediction = int(_model.predict(features)[0])
+        probabilities = _model.predict_proba(features)[0]
+        confidence = float(np.max(probabilities))
+        return {
+            "prediction": prediction, 
+            "confidence": confidence,
+            "model_version": "v1.0.0"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 
 @app.post("/predict/batch", response_model=BatchPredictResponse)

@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+.mypy_cache
+.pytest_cache
+*.egg-info
+.venv
+data/
+models/
+*.md
