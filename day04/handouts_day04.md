@@ -74,7 +74,44 @@ MLflow 提供：
 - **模型和工件存储**：保存模型文件和图表
 - **Web UI**：`mlflow ui` 启动可视化界面
 
-### 4. 可复现性保障
+### 4. 为什么将 Hydra 与 MLflow 结合使用？（黄金搭档）
+
+在现代算法工程（如 MLOps 实践）中，这两个工具是完美的互补：
+
+**Hydra 负责“输入”，MLflow 负责“记录和输出”。**
+
+1. **代码与配置解耦，完整记录实验条件**：Hydra 管理了所有的实验设置，可以直接将 Hydra 解析出的配置字典传递给 `mlflow.log_params()`，在 MLflow 中完整查阅本次实验参数。
+2. **极佳的实验可复现性（Reproducibility）**：当在 MLflow 面板中看到某个表现卓越的实验后，只需提取其记录的参数，利用 Hydra 的命令行覆盖功能原样启动，就能完美复现。
+3. **自动化超参数搜索与可视化追踪**：使用 Hydra 的 `-m`（Multirun）命令同时启动多组超参训练时，MLflow 会自动为这些任务创建不同的 Run 并绘制图表，通过 Web UI 即可轻松比对选出最佳组合。
+
+**典型的工作流（Workflow）示意：**
+
+```python
+import hydra
+from omegaconf import DictConfig
+import mlflow
+
+@hydra.main(version_base=None, config_path="config", config_name="config")
+def train(cfg: DictConfig):
+    # 1. 开启 MLflow 实验记录
+    with mlflow.start_run():
+        # 2. 将 Hydra 配置记录到 MLflow
+        mlflow.log_params(cfg)
+        
+        # 3. 提取参数进行模型训练 (例如: lr = cfg.model.learning_rate)
+        # ... 训练代码 ...
+        
+        # 4. 记录训练结果指标
+        mlflow.log_metric("accuracy", 0.95)
+        
+        # 5. 保存模型文件或其它产出
+        mlflow.log_artifact("model.pkl")
+
+if __name__ == "__main__":
+    train()
+```
+
+### 5. 代码层面的可复现性保障
 
 ```python
 import random
