@@ -48,8 +48,8 @@ async def predict(request: PredictionRequest) -> dict[str, Any]:
 
 
 
-@app.post("/predict/batch", response_model=BatchPredictResponse)
-async def batch_predict(request: BatchPredictRequest) -> dict[str, Any]:
+@app.post("/predict/batch", response_model=BatchPredictionResponse)
+async def batch_predict(request: BatchPredictionRequest) -> dict[str, Any]:
     """批量预测。"""
     features = np.array(request.instances)
     predictions = _model.predict(features).tolist()

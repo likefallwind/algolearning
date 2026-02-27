@@ -10,7 +10,6 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from feature_engineering.transformers import OutlierClipper
 
-
 def create_feature_pipeline(
     numeric_features: list[str],
     categorical_features: list[str],
@@ -34,7 +33,6 @@ def create_feature_pipeline(
         transformers.append(("cat", categorical_transformer, categorical_features))
 
     return ColumnTransformer(transformers)
-
 
 def create_full_pipeline(
     numeric_features: list[str],

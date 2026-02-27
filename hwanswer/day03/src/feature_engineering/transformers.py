@@ -5,7 +5,6 @@ from __future__ import annotations
 import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 
-
 class OutlierClipper(BaseEstimator, TransformerMixin):  # type: ignore[misc]
     """异常值裁剪器。将超出指定百分位数范围的值裁剪到边界值。"""
 
@@ -29,7 +28,6 @@ class OutlierClipper(BaseEstimator, TransformerMixin):  # type: ignore[misc]
         """将 X 裁剪到 [lower_bound_, upper_bound_]。"""
         return np.clip(X, self.lower_bound_, self.upper_bound_)
 
-
 class LogTransformer(BaseEstimator, TransformerMixin):  # type: ignore[misc]
     """对数变换器。对特征做 log1p(x) = ln(1+x) 变换。"""
 
@@ -41,10 +39,9 @@ class LogTransformer(BaseEstimator, TransformerMixin):  # type: ignore[misc]
         """返回 np.log1p(X)。"""
         return np.log1p(X)
 
-
 class FeatureSelector(BaseEstimator, TransformerMixin):  # type: ignore[misc]
     """基于方差的特征选择器。
-
+    
     fit 时学习每列方差，transform 时过滤低于阈值的列。
     """
 
