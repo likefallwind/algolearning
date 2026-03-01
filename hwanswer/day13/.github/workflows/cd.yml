@@ -1,0 +1,16 @@
+name: ML CD
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: make install
+      - run: python scripts/evaluate_gate.py --threshold 0.85
+      - run: echo "部署到生产环境..."

@@ -51,8 +51,9 @@ cd algoengineering
 # 进入某一天的作业目录
 cd day01
 
-# 查看作业说明
-cat README.md
+# 查看教案和作业说明
+cat handouts_day01.md   # 知识讲解
+cat assignment_day01.md  # 作业要求
 
 # 运行测试验证
 make test
@@ -62,14 +63,14 @@ make test
 
 ```
 algoengineering/
-├── README.md           # 本文件
-├── Makefile            # 全局构建命令
-├── day01/ - day15/     # 每日作业目录
-│   ├── README.md       # 知识讲解 + 作业说明
-│   ├── Makefile        # 当日构建命令
-│   ├── pyproject.toml  # 当日依赖
-│   ├── src/            # 骨架代码（需要你来完成！）
-│   ├── tests/          # 自动化测试
-│   └── solution/       # 参考答案
-└── docs/               # 补充文档
+├── README.md               # 本文件
+├── Makefile                # 全局构建命令
+├── day01/ - day15/         # 每日作业目录
+│   ├── handouts_dayXX.md   # 知识讲解
+│   ├── assignment_dayXX.md # 作业说明
+│   ├── Makefile            # 当日构建命令
+│   ├── pyproject.toml      # 当日依赖
+│   ├── src/                # 骨架代码（需要你来完成！）
+│   └── tests/              # 自动化测试
+└── hwanswer/               # 作业参考答案
 ```

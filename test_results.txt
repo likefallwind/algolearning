@@ -1,0 +1,233 @@
+=== DAY 01 ===
+============================= test session starts ==============================
+collecting ... collected 30 items
+
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierInit::test_init_logistic_regression PASSED [  3%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierInit::test_init_random_forest PASSED [  6%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierInit::test_init_svm PASSED [ 10%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierInit::test_init_default PASSED [ 13%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierInit::test_init_invalid_type PASSED [ 16%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_fit_returns_self PASSED [ 20%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_predict_shape PASSED [ 23%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_predict_without_fit PASSED [ 26%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_score_without_fit PASSED [ 30%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_score_range PASSED [ 33%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_score_reasonable PASSED [ 36%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_chain_call PASSED [ 40%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierTraining::test_predict_values PASSED [ 43%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierKwargs::test_logistic_regression_with_kwargs PASSED [ 46%]
+hwanswer/day01/tests/test_model.py::TestSimpleClassifierKwargs::test_random_forest_with_kwargs PASSED [ 50%]
+hwanswer/day01/tests/test_init.py::TestModuleExports::test_version PASSED [ 53%]
+hwanswer/day01/tests/test_init.py::TestModuleExports::test_load_dataset_export PASSED [ 56%]
+hwanswer/day01/tests/test_init.py::TestModuleExports::test_simple_classifier_export PASSED [ 60%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_load_iris PASSED [ 63%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_load_wine PASSED [ 66%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_load_digits PASSED [ 70%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_data_types PASSED [ 73%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_invalid_dataset_name PASSED [ 76%]
+hwanswer/day01/tests/test_data.py::TestLoadDataset::test_data_shape PASSED [ 80%]
+hwanswer/day01/tests/test_data.py::TestSplitDataset::test_split_basic PASSED [ 83%]
+hwanswer/day01/tests/test_data.py::TestSplitDataset::test_split_ratio PASSED [ 86%]
+hwanswer/day01/tests/test_data.py::TestSplitDataset::test_split_reproducible PASSED [ 90%]
+hwanswer/day01/tests/test_data.py::TestSplitDataset::test_invalid_test_size PASSED [ 93%]
+hwanswer/day01/tests/test_data.py::TestGetDatasetSummary::test_summary_format PASSED [ 96%]
+hwanswer/day01/tests/test_data.py::TestGetDatasetSummary::test_summary_is_string PASSED [100%]
+
+============================== 30 passed in 0.90s ==============================
+DAY 01: PASSED
+
+=== DAY 02 ===
+============================= test session starts ==============================
+collecting ... collected 20 items
+
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_valid_record PASSED [  5%]
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_invalid_age_negative PASSED [ 10%]
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_invalid_age_too_high PASSED [ 15%]
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_invalid_income_negative PASSED [ 20%]
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_invalid_category PASSED [ 25%]
+hwanswer/day02/tests/test_pipeline.py::TestRawRecord::test_all_valid_categories PASSED [ 30%]
+hwanswer/day02/tests/test_pipeline.py::TestCleanedRecord::test_valid_cleaned_record PASSED [ 35%]
+hwanswer/day02/tests/test_pipeline.py::TestValidationStep::test_valid_data_passes PASSED [ 40%]
+hwanswer/day02/tests/test_pipeline.py::TestValidationStep::test_invalid_data_filtered PASSED [ 45%]
+hwanswer/day02/tests/test_pipeline.py::TestCleaningStep::test_name_strip PASSED [ 50%]
+hwanswer/day02/tests/test_pipeline.py::TestCleaningStep::test_category_upper PASSED [ 55%]
+hwanswer/day02/tests/test_pipeline.py::TestCleaningStep::test_income_rounded PASSED [ 60%]
+hwanswer/day02/tests/test_pipeline.py::TestEnrichmentStep::test_young_group PASSED [ 65%]
+hwanswer/day02/tests/test_pipeline.py::TestEnrichmentStep::test_middle_group PASSED [ 70%]
+hwanswer/day02/tests/test_pipeline.py::TestEnrichmentStep::test_senior_group PASSED [ 75%]
+hwanswer/day02/tests/test_pipeline.py::TestEnrichmentStep::test_boundary_30 PASSED [ 80%]
+hwanswer/day02/tests/test_pipeline.py::TestEnrichmentStep::test_boundary_50 PASSED [ 85%]
+hwanswer/day02/tests/test_pipeline.py::TestDataPipeline::test_empty_pipeline PASSED [ 90%]
+hwanswer/day02/tests/test_pipeline.py::TestDataPipeline::test_single_step PASSED [ 95%]
+hwanswer/day02/tests/test_pipeline.py::TestDataPipeline::test_default_pipeline PASSED [100%]
+
+============================== 20 passed in 0.29s ==============================
+DAY 02: PASSED
+
+=== DAY 03 ===
+============================= test session starts ==============================
+collecting ... collected 11 items
+
+hwanswer/day03/tests/test_features.py::TestOutlierClipper::test_fit_transform PASSED [  9%]
+hwanswer/day03/tests/test_features.py::TestOutlierClipper::test_returns_self PASSED [ 18%]
+hwanswer/day03/tests/test_features.py::TestOutlierClipper::test_shape_preserved PASSED [ 27%]
+hwanswer/day03/tests/test_features.py::TestLogTransformer::test_basic PASSED [ 36%]
+hwanswer/day03/tests/test_features.py::TestLogTransformer::test_returns_self PASSED [ 45%]
+hwanswer/day03/tests/test_features.py::TestLogTransformer::test_shape_preserved PASSED [ 54%]
+hwanswer/day03/tests/test_features.py::TestFeatureSelector::test_filters_low_variance PASSED [ 63%]
+hwanswer/day03/tests/test_features.py::TestFeatureSelector::test_keeps_high_variance PASSED [ 72%]
+hwanswer/day03/tests/test_features.py::TestFeatureSelector::test_returns_self PASSED [ 81%]
+hwanswer/day03/tests/test_features.py::TestFeaturePipeline::test_create_pipeline PASSED [ 90%]
+hwanswer/day03/tests/test_features.py::TestFeaturePipeline::test_full_pipeline_fit_predict PASSED [100%]
+
+============================== 11 passed in 0.79s ==============================
+DAY 03: PASSED
+
+=== DAY 04 ===
+============================= test session starts ==============================
+collecting ... collected 5 items
+
+hwanswer/day04/tests/test_experiment.py::TestExperimentConfig::test_default_config PASSED [ 20%]
+hwanswer/day04/tests/test_experiment.py::TestExperimentConfig::test_custom_config PASSED [ 40%]
+hwanswer/day04/tests/test_experiment.py::TestExperimentConfig::test_from_yaml PASSED [ 60%]
+hwanswer/day04/tests/test_experiment.py::TestExperimentConfig::test_to_dict PASSED [ 80%]
+hwanswer/day04/tests/test_experiment.py::TestExperimentRunner::test_set_seed_reproducibility PASSED [100%]
+
+============================== 5 passed in 0.74s ===============================
+DAY 04: PASSED
+
+=== DAY 05 ===
+============================= test session starts ==============================
+collecting ... collected 6 items
+
+hwanswer/day05/tests/test_training.py::TestEarlyStopping::test_stops_after_patience PASSED [ 16%]
+hwanswer/day05/tests/test_training.py::TestEarlyStopping::test_resets_on_improvement PASSED [ 33%]
+hwanswer/day05/tests/test_training.py::TestModelCheckpoint::test_saves_best PASSED [ 50%]
+hwanswer/day05/tests/test_training.py::TestTrainer::test_fit_returns_history PASSED [ 66%]
+hwanswer/day05/tests/test_training.py::TestTrainer::test_predict_shape PASSED [ 83%]
+hwanswer/day05/tests/test_training.py::TestTrainer::test_evaluate PASSED [100%]
+
+============================== 6 passed in 0.86s ===============================
+DAY 05: PASSED
+
+=== DAY 06 ===
+============================= test session starts ==============================
+collecting ... collected 6 items
+
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_accuracy PASSED [ 16%]
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_precision PASSED [ 33%]
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_recall PASSED [ 50%]
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_f1 PASSED [ 66%]
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_compute_all PASSED [ 83%]
+hwanswer/day06/tests/test_evaluation.py::TestMetricsCalculator::test_perfect_prediction PASSED [100%]
+
+============================== 6 passed in 0.67s ===============================
+DAY 06: PASSED
+
+=== DAY 07 ===
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+hwanswer/day07/tests/test_hpo.py::TestSearchSpace::test_random_forest_space PASSED [ 25%]
+hwanswer/day07/tests/test_hpo.py::TestSearchSpace::test_invalid_model_type PASSED [ 50%]
+hwanswer/day07/tests/test_hpo.py::TestOptimizer::test_optimize_basic PASSED [ 75%]
+hwanswer/day07/tests/test_hpo.py::TestOptimizer::test_save_best_params PASSED [100%]
+
+============================== 4 passed in 3.92s ===============================
+DAY 07: PASSED
+
+=== DAY 08 ===
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+hwanswer/day08/tests/test_model_store.py::TestSerializer::test_save_load_joblib PASSED [ 25%]
+hwanswer/day08/tests/test_model_store.py::TestRegistry::test_register_and_load PASSED [ 50%]
+hwanswer/day08/tests/test_model_store.py::TestRegistry::test_list_versions PASSED [ 75%]
+hwanswer/day08/tests/test_model_store.py::TestRegistry::test_get_latest PASSED [100%]
+
+============================== 4 passed in 0.87s ===============================
+DAY 08: PASSED
+
+=== DAY 09 ===
+============================= test session starts ==============================
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______________ ERROR collecting hwanswer/day09/tests/test_api.py _______________
+hwanswer/day09/tests/test_api.py:11: in <module>
+    from serving.app import app
+hwanswer/day09/src/serving/app.py:51: in <module>
+    @app.post("/predict/batch", response_model=BatchPredictResponse)
+                                               ^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'BatchPredictResponse' is not defined
+=========================== short test summary info ============================
+ERROR hwanswer/day09/tests/test_api.py - NameError: name 'BatchPredictRespons...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 1.13s ===============================
+DAY 09: FAILED (exit 2)
+
+DAY 10: SKIP (no test files)
+=== DAY 11 ===
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+hwanswer/day11/tests/test_optimization.py::TestPredictionCache::test_cache_returns_correct_prediction PASSED [ 25%]
+hwanswer/day11/tests/test_optimization.py::TestPredictionCache::test_cache_hit PASSED [ 50%]
+hwanswer/day11/tests/test_optimization.py::TestPredictionCache::test_cache_miss PASSED [ 75%]
+hwanswer/day11/tests/test_optimization.py::TestPredictionCache::test_cache_stats PASSED [100%]
+
+============================== 4 passed in 0.88s ===============================
+DAY 11: PASSED
+
+=== DAY 12 ===
+============================= test session starts ==============================
+collecting ... collected 4 items
+
+hwanswer/day12/tests/test_monitoring.py::TestDriftDetector::test_no_drift_same_distribution PASSED [ 25%]
+hwanswer/day12/tests/test_monitoring.py::TestDriftDetector::test_drift_different_distribution PASSED [ 50%]
+hwanswer/day12/tests/test_monitoring.py::TestDriftDetector::test_psi_no_drift PASSED [ 75%]
+hwanswer/day12/tests/test_monitoring.py::TestDriftDetector::test_psi_significant_drift PASSED [100%]
+
+============================== 4 passed in 0.51s ===============================
+DAY 12: PASSED
+
+=== DAY 13 ===
+============================= test session starts ==============================
+collecting ... collected 3 items
+
+hwanswer/day13/tests/test_cicd.py::TestQualityGate::test_evaluate_model_passes PASSED [ 33%]
+hwanswer/day13/tests/test_cicd.py::TestQualityGate::test_evaluate_model_fails_high_threshold PASSED [ 66%]
+hwanswer/day13/tests/test_cicd.py::TestQualityGate::test_result_has_required_keys PASSED [100%]
+
+============================== 3 passed in 1.52s ===============================
+DAY 13: PASSED
+
+=== DAY 14 ===
+============================= test session starts ==============================
+collecting ... collected 6 items
+
+hwanswer/day14/tests/test_ab_testing.py::TestTrafficRouter::test_basic_routing PASSED [ 16%]
+hwanswer/day14/tests/test_ab_testing.py::TestTrafficRouter::test_weight_distribution PASSED [ 33%]
+hwanswer/day14/tests/test_ab_testing.py::TestTrafficRouter::test_update_weights PASSED [ 50%]
+hwanswer/day14/tests/test_ab_testing.py::TestABCollector::test_record_and_summary PASSED [ 66%]
+hwanswer/day14/tests/test_ab_testing.py::TestSignificanceAnalyzer::test_significant_difference PASSED [ 83%]
+hwanswer/day14/tests/test_ab_testing.py::TestSignificanceAnalyzer::test_no_significant_difference PASSED [100%]
+
+============================== 6 passed in 0.51s ===============================
+DAY 14: PASSED
+
+====== SUMMARY ======
+DAY 01: PASSED
+DAY 02: PASSED
+DAY 03: PASSED
+DAY 04: PASSED
+DAY 05: PASSED
+DAY 06: PASSED
+DAY 07: PASSED
+DAY 08: PASSED
+DAY 09: FAILED (exit 2)
+DAY 10: SKIP (no test files)
+DAY 11: PASSED
+DAY 12: PASSED
+DAY 13: PASSED
+DAY 14: PASSED
