@@ -1,5 +1,8 @@
 # Day 14: A/B Testing 与灰度发布 🔀
 
+![Day14 Assignment](assets/day14_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

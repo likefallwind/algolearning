@@ -1,5 +1,8 @@
 # Day 09: REST API 服务 🌐
 
+![Day09 Handout](assets/day09_handout.png)
+
+
 ## 🎯 学习目标
 
 将训练好的模型包装为 **REST API**，掌握 FastAPI 框架、请求/响应模型设计、错误处理和 API 测试。

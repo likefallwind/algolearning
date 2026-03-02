@@ -1,5 +1,8 @@
 # Day 13: CI/CD 流水线 🔄
 
+![Day13 Handout](assets/day13_handout.png)
+
+
 ## 🎯 学习目标
 
 构建 ML 项目的 CI/CD 流水线，掌握 GitHub Actions、自动化测试和模型质量门控。

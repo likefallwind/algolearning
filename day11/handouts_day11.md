@@ -1,5 +1,8 @@
 # Day 11: 性能优化 ⚡
 
+![Day11 Handout](assets/day11_handout.png)
+
+
 ## 🎯 学习目标
 
 优化模型推理性能，掌握请求批处理、缓存策略、ONNX Runtime 加速和负载测试。

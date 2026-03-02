@@ -1,5 +1,8 @@
 # Day 12: 监控与告警 📡
 
+![Day12 Handout](assets/day12_handout.png)
+
+
 ## 🎯 学习目标
 
 构建模型监控系统，掌握 Prometheus 指标采集、Grafana 仪表盘、数据漂移检测。

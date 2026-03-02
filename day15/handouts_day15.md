@@ -1,5 +1,8 @@
 # Day 15: 综合项目 - 端到端 MLOps 流水线 🏆
 
+![Day15 Handout](assets/day15_handout.png)
+
+
 ## 🎯 学习目标
 
 整合 Day 1-14 所有知识点，构建一个**完整的端到端 MLOps 流水线**。

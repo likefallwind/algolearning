@@ -1,5 +1,8 @@
 # Day 11: 性能优化 ⚡
 
+![Day11 Assignment](assets/day11_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

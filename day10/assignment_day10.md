@@ -1,5 +1,8 @@
 # Day 10: Docker 容器化 🐳
 
+![Day10 Assignment](assets/day10_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

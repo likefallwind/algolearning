@@ -1,5 +1,8 @@
 # Day 10: Docker 容器化 🐳
 
+![Day10 Handout](assets/day10_handout.png)
+
+
 ## 🎯 学习目标
 
 掌握使用 Docker 容器化 ML 服务，学习 Dockerfile 最佳实践、多阶段构建和 Docker Compose 编排。

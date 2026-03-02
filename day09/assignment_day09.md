@@ -1,5 +1,8 @@
 # Day 09: REST API 服务 🌐
 
+![Day09 Assignment](assets/day09_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

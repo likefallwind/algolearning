@@ -1,5 +1,8 @@
 # Day 12: 监控与告警 📡
 
+![Day12 Assignment](assets/day12_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

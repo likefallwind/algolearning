@@ -1,5 +1,8 @@
 # Day 14: A/B Testing 与灰度发布 🔀
 
+![Day14 Handout](assets/day14_handout.png)
+
+
 ## 🎯 学习目标
 
 实现模型 A/B Testing 框架，掌握流量分配、统计显著性检验和灰度发布策略。

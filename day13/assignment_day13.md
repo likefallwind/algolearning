@@ -1,5 +1,8 @@
 # Day 13: CI/CD 流水线 🔄
 
+![Day13 Assignment](assets/day13_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明
