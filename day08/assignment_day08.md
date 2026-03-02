@@ -1,5 +1,8 @@
 # Day 08: 模型序列化与版本管理 💾
 
+![Day08 Assignment](assets/day08_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

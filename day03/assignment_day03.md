@@ -1,5 +1,8 @@
 # Day 03: 特征工程系统 ⚙️
 
+![Day03 Assignment](assets/day03_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 任务：设计可复用的特征工程模块

@@ -1,5 +1,8 @@
 # Day 07: 超参数优化 🎯
 
+![Day07 Assignment](assets/day07_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

@@ -1,5 +1,8 @@
 # Day 04: 实验追踪与配置管理 📊
 
+![Day04 Handout](assets/day04_handout.png)
+
+
 ## 🎯 学习目标
 
 掌握使用 **Hydra** 管理实验配置和 **MLflow** 追踪实验指标，实现实验的可复现性。

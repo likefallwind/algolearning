@@ -1,5 +1,8 @@
 # Day 08: 模型序列化与版本管理 💾
 
+![Day08 Handout](assets/day08_handout.png)
+
+
 ## 🎯 学习目标
 
 掌握模型的持久化存储、多格式序列化（joblib/ONNX）和版本管理。

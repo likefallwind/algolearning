@@ -1,5 +1,8 @@
 # Day 05: 训练流水线构建 🏋️
 
+![Day05 Handout](assets/day05_handout.png)
+
+
 ## 🎯 学习目标
 
 构建**模块化训练流水线**，实现训练循环抽象、回调机制、Checkpoint 管理和早停策略。

@@ -1,5 +1,8 @@
 # Day 06: 模型评估与报告 📈
 
+![Day06 Assignment](assets/day06_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

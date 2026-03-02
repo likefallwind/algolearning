@@ -1,5 +1,8 @@
 # Day 01: 项目结构与代码规范 🏗️
 
+![Day01 Assignment](assets/day01_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

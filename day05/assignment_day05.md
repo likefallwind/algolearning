@@ -1,5 +1,8 @@
 # Day 05: 训练流水线构建 🏋️
 
+![Day05 Assignment](assets/day05_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 场景说明

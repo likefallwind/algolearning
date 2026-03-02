@@ -1,5 +1,8 @@
 # Day 02: 数据处理管道 🔄
 
+![Day02 Assignment](assets/day02_assignment.png)
+
+
 ## 📝 作业要求
 
 ### 任务：构建 CSV 数据处理管道

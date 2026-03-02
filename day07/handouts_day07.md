@@ -1,5 +1,8 @@
 # Day 07: 超参数优化 🎯
 
+![Day07 Handout](assets/day07_handout.png)
+
+
 ## 🎯 学习目标
 
 掌握使用 **Optuna** 进行自动化超参数搜索，理解贝叶斯优化原理和剪枝策略。
