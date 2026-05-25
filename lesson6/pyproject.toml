@@ -1,0 +1,20 @@
+[project]
+name = "model-evaluation"
+version = "0.1.0"
+description = "Day 06 - 模型评估与报告"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scikit-learn>=1.3", "matplotlib>=3.7", "pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4", "mypy>=1.0"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+[tool.mypy]
+python_version = "3.11"
+disallow_untyped_defs = true
+[tool.pytest.ini_options]
+testpaths = ["test"]
