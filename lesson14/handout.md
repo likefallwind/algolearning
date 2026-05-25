@@ -61,17 +61,15 @@
 - 显著性检验用于判断差异是否可能来自随机波动。
 - 灰度发布要支持快速扩大、暂停和回滚。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 实现模型 A/B Testing 框架，掌握流量分配、统计显著性检验和灰度发布策略。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 为什么需要 A/B Testing？
 
@@ -131,7 +129,7 @@ def is_significant(
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### A/B Testing 的常见陷阱
 
@@ -177,7 +175,7 @@ else:
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [A/B Testing 统计学基础](https://www.evanmiller.org/ab-testing/)
 - [scipy.stats 文档](https://docs.scipy.org/doc/scipy/reference/stats.html)

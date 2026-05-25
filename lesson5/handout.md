@@ -61,17 +61,15 @@ Checkpoint 不只保存模型，也应考虑配置、指标和训练状态。
 - Checkpoint 不只保存模型，也应考虑配置、指标和训练状态。
 - 训练框架的关键是稳定接口，而不是一次性脚本。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 构建**模块化训练流水线**，实现训练循环抽象、回调机制、Checkpoint 管理和早停策略。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 为什么需要训练流水线？
 
@@ -143,7 +141,7 @@ class ModelCheckpoint(Callback):
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 训练框架的抽象层次
 
@@ -186,7 +184,7 @@ class ModelCheckpoint(Callback):
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [PyTorch Lightning Trainer 设计理念](https://lightning.ai/docs/pytorch/stable/)
 - [Keras Callbacks](https://keras.io/api/callbacks/)

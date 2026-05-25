@@ -61,17 +61,15 @@ Prometheus 指标要稳定命名，并控制 label 维度。
 - Prometheus 指标要稳定命名，并控制 label 维度。
 - 告警阈值需要结合业务容忍度和历史基线。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 构建模型监控系统，掌握 Prometheus 指标采集、Grafana 仪表盘、数据漂移检测。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 为什么需要模型监控？
 
@@ -117,7 +115,7 @@ def detect_drift(reference_data, current_data, threshold=0.05):
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 可观测性的三大支柱
 
@@ -160,7 +158,7 @@ PSI 更稳定，适合生产监控；KS 更灵敏，适合严格的统计检验�
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [Prometheus Python Client](https://github.com/prometheus/client_python)
 - [Grafana 文档](https://grafana.com/docs/)

@@ -61,17 +61,15 @@ API schema 是调用方和服务方的契约。
 - 健康检查用于部署和监控系统判断服务是否可用。
 - 错误响应要帮助调用方修正输入，而不是暴露内部堆栈。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 将训练好的模型包装为 **REST API**，掌握 FastAPI 框架、请求/响应模型设计、错误处理和 API 测试。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. FastAPI 基础
 
@@ -179,7 +177,7 @@ def batch_predict(requests: list[PredictionRequest]):
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### REST API 与模型部署
 
@@ -224,7 +222,7 @@ FastAPI 天然支持 async/await，但 sklearn 模型推理本身是 CPU 密集�
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [FastAPI 文档](https://fastapi.tiangolo.com/)
 - [Pydantic v2](https://docs.pydantic.dev/)

@@ -61,17 +61,15 @@
 - 批处理用少量延迟换吞吐，适合高并发服务。
 - 性能优化必须用负载测试验证，不能凭感觉判断。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 优化模型推理性能，掌握请求批处理、缓存策略、ONNX Runtime 加速和负载测试。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 动态批处理 (Dynamic Batching)
 
@@ -223,7 +221,7 @@ class PredictionUser(HttpUser):
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 延迟 vs 吞吐量的权衡
 
@@ -263,7 +261,7 @@ class PredictionUser(HttpUser):
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [ONNX Runtime](https://onnxruntime.ai/)
 - [Locust 负载测试](https://locust.io/)

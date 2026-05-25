@@ -13,7 +13,9 @@
 
 ## 背景介绍
 
-整合前 14 节能力，构建一个覆盖数据、训练、评估、部署、监控、CI/CD 和 A/B 测试的信用风险评估系统。 这个项目延续本课程“用项目理解工程化”的原则：你不是只补几行代码，而是在练习如何把算法能力变成可维护、可测试、可交付的工程模块。
+整合前 14 节能力，构建一个覆盖数据、训练、评估、部署、监控、CI/CD 和 A/B 测试的信用风险评估系统。
+
+在这个项目中，你会把本节知识点落到可运行、可测试、可交付的工程模块中。
 
 ## 任务分解
 
@@ -40,7 +42,7 @@
 ## 验收标准
 
 - [ ] 能在本节目录内完成依赖安装或环境准备。
-- [ ] 能通过本节 `project.md` 下方原始任务中的核心验收命令。
+- [ ] 能通过本节核心验收命令。
 - [ ] 能说明本节 2-3 个核心知识点分别落在哪些代码或配置中。
 - [ ] 能根据测试失败信息定位并修复问题。
 
@@ -50,9 +52,9 @@
 - 为项目增加一条真实工程中常见的错误输入，并给出清晰错误信息。
 - 用 README 或注释记录一次你认为重要的工程取舍。
 
-## 原项目任务说明
+## 详细任务说明
 
-## 背景
+### 背景
 
 你受雇于一家金融科技公司，需要独立构建一套**端到端的信用风险评估 MLOps 系统**。该系统将实现从原始数据接收、特征工程、模型训练与调优，到在线推理服务、实时监控、A/B 实验的完整生产级闭环。
 
@@ -60,57 +62,57 @@
 
 ---
 
-## 🗺️ 系统架构
+## 系统架构
 
 ```
 原始申请数据
      │
      ▼
-[Day 02] Pydantic 数据验证 & ETL 管道
+[第 2 节] Pydantic 数据验证 & ETL 管道
      │  ── 类型校验、业务规则、结构化日志
      ▼
-[Day 03] sklearn Pipeline 特征工程
+[第 3 节] sklearn Pipeline 特征工程
      │  ── 自定义 Transformer、训练/推理一致性
      ▼
-[Day 04] Hydra 配置管理 + MLflow 实验追踪
+[第 4 节] Hydra 配置管理 + MLflow 实验追踪
      │  ── 可复现实验、参数/指标/工件全记录
      ▼
-[Day 05] Trainer 框架训练
+[第 5 节] Trainer 框架训练
      │  ── EarlyStopping、ModelCheckpoint 回调
      ▼
-[Day 07] Optuna 超参搜索
+[第 7 节] Optuna 超参搜索
      │  ── 贝叶斯优化 + 剪枝，寻找最优超参
      ▼
-[Day 06] 多维度模型评估 + 自动报告生成
+[第 6 节] 多维度模型评估 + 自动报告生成
      │  ── MetricsCalculator、CrossValidator、ReportGenerator
      ▼
-[Day 08] 模型序列化 & 版本注册
+[第 8 节] 模型序列化 & 版本注册
      │  ── joblib / ONNX 双格式、ModelRegistry
      ▼
-[Day 09] FastAPI REST 服务
+[第 9 节] FastAPI REST 服务
      │  ── /predict（单条）、/predict/batch（批量）、/health
      ▼
-[Day 11] 性能优化
+[第 11 节] 性能优化
      │  ── ONNX Runtime 推理、LRU 缓存、动态批处理
      ▼
-[Day 12] Prometheus 监控 + 数据漂移检测 (KS 检验)
+[第 12 节] Prometheus 监控 + 数据漂移检测 (KS 检验)
      │  ── Counter / Histogram / Gauge + 告警阈值
      ▼
-[Day 14] A/B Testing 路由
+[第 14 节] A/B Testing 路由
      │  ── 流量分配、卡方显著性检验
      ▼
-[Day 10] Docker 多阶段镜像 + Docker Compose 编排
+[第 10 节] Docker 多阶段镜像 + Docker Compose 编排
      │  ── API 服务 + Prometheus + Grafana 一键启动
      ▼
-[Day 13] GitHub Actions CI/CD 质量门控
+[第 13 节] GitHub Actions CI/CD 质量门控
          ── lint + test + 模型精度门控 + 自动构建
 ```
 
 ---
 
-## 📁 目录结构要求
+## 目录结构要求
 
-你的提交必须严格遵守以下结构（[Day 01] 规范）：
+你的提交必须严格遵守以下结构（[第 1 节] 规范）：
 
 ```
 credit_risk_system/
@@ -164,9 +166,9 @@ credit_risk_system/
 
 ---
 
-## 📋 详细任务说明
+## 任务清单
 
-### 任务 1：项目工程规范 [Day 01]
+### 任务 1：项目工程规范 [第 1 节]
 
 **要求：**
 
@@ -180,7 +182,7 @@ credit_risk_system/
 
 ---
 
-### 任务 2：数据验证与 ETL 管道 [Day 02]
+### 任务 2：数据验证与 ETL 管道 [第 2 节]
 
 **数据集：** 使用贷款申请数据，每条记录包含：
 - `applicant_id: int`
@@ -204,7 +206,7 @@ credit_risk_system/
 
 ---
 
-### 任务 3：特征工程 Pipeline [Day 03]
+### 任务 3：特征工程 Pipeline [第 3 节]
 
 **要求：**
 
@@ -217,7 +219,7 @@ credit_risk_system/
 
 ---
 
-### 任务 4：实验配置与追踪 [Day 04]
+### 任务 4：实验配置与追踪 [第 4 节]
 
 **要求：**
 
@@ -247,7 +249,7 @@ credit_risk_system/
 
 ---
 
-### 任务 5：训练框架 [Day 05]
+### 任务 5：训练框架 [第 5 节]
 
 **要求：**
 
@@ -262,7 +264,7 @@ credit_risk_system/
 
 ---
 
-### 任务 6：自动化模型评估 [Day 06]
+### 任务 6：自动化模型评估 [第 6 节]
 
 **要求：**
 
@@ -278,7 +280,7 @@ credit_risk_system/
 
 ---
 
-### 任务 7：超参数优化 [Day 07]
+### 任务 7：超参数优化 [第 7 节]
 
 **要求：**
 
@@ -295,7 +297,7 @@ credit_risk_system/
 
 ---
 
-### 任务 8：模型序列化与版本管理 [Day 08]
+### 任务 8：模型序列化与版本管理 [第 8 节]
 
 **要求：**
 
@@ -319,7 +321,7 @@ credit_risk_system/
 
 ---
 
-### 任务 9：REST API 服务 [Day 09]
+### 任务 9：REST API 服务 [第 9 节]
 
 **要求：**
 
@@ -339,7 +341,7 @@ credit_risk_system/
 
 ---
 
-### 任务 10：容器化部署 [Day 10]
+### 任务 10：容器化部署 [第 10 节]
 
 **要求：**
 
@@ -359,7 +361,7 @@ credit_risk_system/
 
 ---
 
-### 任务 11：性能优化 [Day 11]
+### 任务 11：性能优化 [第 11 节]
 
 **要求：**
 
@@ -374,7 +376,7 @@ credit_risk_system/
 
 ---
 
-### 任务 12：监控与告警 [Day 12]
+### 任务 12：监控与告警 [第 12 节]
 
 **要求：**
 
@@ -396,7 +398,7 @@ credit_risk_system/
 
 ---
 
-### 任务 13：CI/CD 流水线 [Day 13]
+### 任务 13：CI/CD 流水线 [第 13 节]
 
 在 `.github/workflows/ci.yml` 中实现完整的 CI/CD 流水线：
 
@@ -418,7 +420,7 @@ jobs:
 
 ---
 
-### 任务 14：A/B Testing 框架 [Day 14]
+### 任务 14：A/B Testing 框架 [第 14 节]
 
 **要求：**
 
@@ -437,26 +439,26 @@ jobs:
 
 ---
 
-## ✅ 验收标准
+## 验收标准
 
 ### 🔴 必须通过（不通过不得分）
 
 ```bash
-# 1. 代码质量（Day 01）
+# 1. 代码质量（第 1 节）
 make lint        # ruff + mypy 零错误
 
 # 2. 单元测试（全课程）
 make test        # 所有 test/ 下测试通过，覆盖率 ≥ 80%
 
-# 3. 端到端流水线（Day 02-08）
+# 3. 端到端流水线（第 2-08 节）
 make train       # 完整训练 + 评估 + 注册，在 reports/ 生成报告
 
-# 4. 服务启动（Day 09-10）
+# 4. 服务启动（第 9-10 节）
 docker-compose up -d
 curl http://localhost:8000/health
 # 返回: {"status": "healthy", "model_version": "v1.x.x", ...}
 
-# 5. 预测功能（Day 09）
+# 5. 预测功能（第 9 节）
 curl -X POST http://localhost:8000/api/v1/predict \
   -H "Content-Type: application/json" \
   -H "X-User-Id: user_12345" \
@@ -471,16 +473,16 @@ curl -X POST http://localhost:8000/api/v1/predict \
   }'
 # 返回: {"prediction": "low", "confidence": {"low": 0.72, "medium": 0.20, "high": 0.08}, "model_version": "v1.x.x", "latency_ms": 3.4}
 
-# 6. 批量预测（Day 09/11）
+# 6. 批量预测（第 9 节/第 11 节）
 curl -X POST http://localhost:8000/api/v1/predict/batch \
   -H "Content-Type: application/json" \
   -d '{"requests": [...]}'
 
-# 7. 监控指标（Day 12）
+# 7. 监控指标（第 12 节）
 curl http://localhost:8000/metrics
 # 必须包含 prediction_total, prediction_latency_seconds 等
 
-# 8. A/B 实验报告（Day 14）
+# 8. A/B 实验报告（第 14 节）
 curl http://localhost:8000/api/v1/experiment/report
 ```
 
@@ -488,12 +490,12 @@ curl http://localhost:8000/api/v1/experiment/report
 
 | 加分项 | 对应知识 | 分值 |
 |--------|---------|------|
-| MLflow UI 展示多次 Optuna trial 对比图 | Day 04/07 | +10 |
-| Grafana 看板包含延迟 P99 和漂移分数面板 | Day 12 | +10 |
-| CI/CD 中加入 Docker image 安全扫描（trivy） | Day 13 | +5 |
-| 实现 `GET /api/v1/model/rollback?version=v1.0.0` 一键回滚 | Day 08/09 | +10 |
-| 用 Locust 编写压测脚本，输出 QPS/P99 报告 | Day 11 | +10 |
-| 实现 Multi-Armed Bandit 替换静态 A/B 路由 | Day 14 | +15 |
+| MLflow UI 展示多次 Optuna trial 对比图 | 第 4 节/第 7 节 | +10 |
+| Grafana 看板包含延迟 P99 和漂移分数面板 | 第 12 节 | +10 |
+| CI/CD 中加入 Docker image 安全扫描（trivy） | 第 13 节 | +5 |
+| 实现 `GET /api/v1/model/rollback?version=v1.0.0` 一键回滚 | 第 8 节/第 9 节 | +10 |
+| 用 Locust 编写压测脚本，输出 QPS/P99 报告 | 第 11 节 | +10 |
+| 实现 Multi-Armed Bandit 替换静态 A/B 路由 | 第 14 节 | +15 |
 
 ---
 
@@ -509,7 +511,7 @@ curl http://localhost:8000/api/v1/experiment/report
 ## 💡 实现提示
 
 > [!TIP]
-> **推荐开发顺序**：按照 Day 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14 逐步集成。每完成一个模块就写对应的单元测试，确保 `make test` 始终保持绿色。
+> **推荐开发顺序**：按照 第 1 节 → 第 2 节 → 第 3 节 → 第 4 节 → 第 5 节 → 第 6 节 → 第 7 节 → 第 8 节 → 第 9 节 → 第 10 节 → 第 11 节 → 第 12 节 → 第 13 节 → 第 14 节 逐步集成。每完成一个模块就写对应的单元测试，确保 `make test` 始终保持绿色。
 
 > [!NOTE]
 > **数据生成**：可以使用 `sklearn.datasets.make_classification` 或 Faker 库生成贷款申请模拟数据，不需要真实数据集。建议生成 5000 条样本，类别比例约为 low:medium:high = 5:3:2。

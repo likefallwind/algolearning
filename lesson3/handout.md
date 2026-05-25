@@ -61,11 +61,9 @@ Pipeline 的价值是让训练和推理共享同一套转换逻辑。
 - `fit` 学习训练集统计量，`transform` 只应用这些统计量。
 - 所有会看见标签或测试集分布的处理都可能造成数据泄露。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 今天你将学会构建**可复用的特征工程模块**。在生产环境中，特征工程不能是散落在 Notebook 里的零散代码——它需要被封装为可序列化的 Pipeline，确保训练和推理时的特征处理完全一致。
 
@@ -77,7 +75,7 @@ Pipeline 的价值是让训练和推理共享同一套转换逻辑。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 为什么特征工程需要 Pipeline？
 
@@ -181,7 +179,7 @@ importances = pd.Series(
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 1. 避免数据泄露（Data Leakage）的核心武器
 
@@ -208,7 +206,7 @@ importances = pd.Series(
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [sklearn Pipeline 官方文档](https://scikit-learn.org/stable/modules/compose.html)
 - [自定义 Transformer 开发者教程](https://scikit-learn.org/stable/developers/develop.html)

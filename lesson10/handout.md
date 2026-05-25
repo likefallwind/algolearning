@@ -61,17 +61,15 @@ Compose 适合把服务、测试依赖和监控依赖组织在一起。
 - Compose 适合把服务、测试依赖和监控依赖组织在一起。
 - 容器内测试可以暴露本机环境无法发现的问题。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 掌握使用 Docker 容器化 ML 服务，学习 Dockerfile 最佳实践、多阶段构建和 Docker Compose 编排。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 什么是 Docker 以及为什么要用？
 
@@ -147,7 +145,7 @@ services:
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 容器镜像优化技巧
 
@@ -189,7 +187,7 @@ Docker 解决了"单机环境一致性"的问题，但生产中还需要：
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [Dockerfile 最佳实践](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 - [Docker Compose 文档](https://docs.docker.com/compose/)

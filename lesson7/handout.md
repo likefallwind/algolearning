@@ -61,17 +61,15 @@ Objective 函数必须稳定返回可比较的目标值。
 - Objective 函数必须稳定返回可比较的目标值。
 - 剪枝用于尽早停止明显表现差的 trial，节省算力。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 掌握使用 **Optuna** 进行自动化超参数搜索，理解贝叶斯优化原理和剪枝策略。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 超参搜索方法对比
 
@@ -133,7 +131,7 @@ study = optuna.create_study(
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### 贝叶斯优化的直觉
 
@@ -175,7 +173,7 @@ Optuna 使用的是 TPE（Tree-structured Parzen Estimator）算法，不需要�
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [Optuna 文档](https://optuna.readthedocs.io/)
 - [Optuna 可视化模块](https://optuna.readthedocs.io/en/stable/reference/visualization/)

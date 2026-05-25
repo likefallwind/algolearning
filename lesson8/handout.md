@@ -61,17 +61,15 @@ joblib 适合 Python/sklearn 内部交付，ONNX 更适合跨平台部署。
 - 注册表需要保存版本、路径、指标和创建时间等元数据。
 - 加载不可信 pickle/joblib 文件有安全风险。
 
-## 原讲义整理与扩展
+## 详细讲解
 
-下面保留并整理了原课程讲义内容，作为本节详细学习材料。
-
-## 🎯 学习目标
+### 学习目标
 
 掌握模型的持久化存储、多格式序列化（joblib/ONNX）和版本管理。
 
 ---
 
-## 📚 知识讲解
+### 知识讲解
 
 ### 1. 序列化格式对比
 
@@ -118,7 +116,7 @@ class ModelRegistry:
 
 ---
 
-## 📖 补充阅读
+### 补充阅读
 
 ### ONNX 生态系统
 
@@ -130,7 +128,7 @@ ONNX（Open Neural Network Exchange）是一个跨框架的模型格式标准。
 ONNX 配套工具链：
 - **onnxmltools**：将传统 ML 模型转为 ONNX
 - **skl2onnx**：sklearn 模型到 ONNX 的转换器
-- **ONNX Runtime**：高性能推理引擎（Day 11 会用到）
+- **ONNX Runtime**：高性能推理引擎（第 11 节会用到）
 - **Netron**：ONNX 模型可视化工具
 
 推荐阅读：
@@ -165,7 +163,7 @@ ONNX 配套工具链：
 
 ---
 
-## 📖 参考资源
+### 参考资源
 
 - [ONNX 规范](https://onnx.ai/)
 - [MLflow Model Registry](https://mlflow.org/docs/latest/model-registry.html)
