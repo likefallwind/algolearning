@@ -1,76 +1,76 @@
-# 🚀 算法工程化实战训练营
+# 算法工程化实战训练营
 
-> 从算法原型到生产级系统 — 15 天系统掌握 MLOps 全流程
+![课程封面](cover.png)
 
-## 📖 课程简介
+## 课程简介
 
-本项目为算法工程化上机练习课程，面向已具备 AI 算法基础的学习者，通过 **Vibe Coding** 方式（结合 AI 编程助手），系统学习将算法从实验室搬到生产环境所需的工程化技能。
+这是一门面向 AI/机器学习学习者的算法工程化实战课程。课程以项目为核心，讲义负责解释关键概念，项目负责把概念落实为可运行、可测试、可交付的工程模块。
 
-## 🗺️ 课程路线图
+## 目标受众
 
-| 阶段 | 天数 | 主题 | 核心能力 |
-|------|------|------|----------|
-| 🟢 基础工程化 | Day 1-4 | 项目规范、数据管道、特征工程、实验管理 | 写出工程级代码 |
-| 🔵 模型工程化 | Day 5-8 | 训练流水线、模型评估、超参优化、模型序列化 | 可复现的模型开发 |
-| 🟠 部署与服务化 | Day 9-12 | API 服务、容器化、性能优化、监控告警 | 模型上线能力 |
-| 🔴 高级主题 | Day 13-15 | CI/CD、A/B Testing、完整 MLOps 流水线 | 全流程闭环 |
+- 已具备 Python 和基础机器学习经验的学习者
+- 希望从 Notebook 原型走向生产级 ML 系统的算法工程师或数据科学学习者
+- 需要系统理解 MLOps 全流程的开发者
 
-## 📚 每日索引
+## 课程目录
 
-| Day | 主题 | 关键技术 |
-|-----|------|----------|
-| [Day 01](day01/) | 项目结构与代码规范 | pyproject.toml, ruff, mypy, Makefile |
-| [Day 02](day02/) | 数据处理管道 | Pydantic, logging, pytest |
-| [Day 03](day03/) | 特征工程系统 | sklearn Pipeline, Transformer |
-| [Day 04](day04/) | 实验追踪与配置管理 | Hydra, MLflow |
-| [Day 05](day05/) | 训练流水线构建 | Trainer, Callbacks, Checkpoint |
-| [Day 06](day06/) | 模型评估与报告 | 评估指标, 交叉验证, 可视化 |
-| [Day 07](day07/) | 超参数优化 | Optuna, 贝叶斯优化 |
-| [Day 08](day08/) | 模型序列化与版本管理 | ONNX, Model Registry |
-| [Day 09](day09/) | REST API 服务 | FastAPI, Pydantic |
-| [Day 10](day10/) | Docker 容器化 | Dockerfile, Docker Compose |
-| [Day 11](day11/) | 性能优化 | Batching, 缓存, ONNX Runtime |
-| [Day 12](day12/) | 监控与告警 | Prometheus, Grafana |
-| [Day 13](day13/) | CI/CD 流水线 | GitHub Actions |
-| [Day 14](day14/) | A/B Testing 与灰度发布 | 流量路由, 统计检验 |
-| [Day 15](day15/) | 综合项目 | 端到端 MLOps |
+| 节次 | 主题 | 项目任务 |
+|------|------|----------|
+| [第 1 节](lesson1/) | 项目结构与代码规范 | 修复 hello-ml 项目的工程结构、代码规范和类型注解，让它达到可测试、可维护的基础标准。 |
+| [第 2 节](lesson2/) | 数据处理管道 | 构建一个可验证、可追踪的 CSV 数据处理管道，将原始记录转换为稳定的训练数据输入。 |
+| [第 3 节](lesson3/) | 特征工程系统 | 设计可复用的特征工程模块，把数值、类别和自定义转换串成可训练、可推理的一致流程。 |
+| [第 4 节](lesson4/) | 实验追踪与配置管理 | 搭建实验管理系统，用配置文件驱动训练参数，并记录指标、参数和产物。 |
+| [第 5 节](lesson5/) | 训练流水线构建 | 实现一个训练器和回调系统，把训练主流程、日志、评估和检查点保存解耦。 |
+| [第 6 节](lesson6/) | 模型评估与报告 | 实现指标计算、交叉验证包装和报告生成器，让模型评估可以自动运行并输出可读结果。 |
+| [第 7 节](lesson7/) | 超参数优化 | 封装超参数优化器，定义搜索空间、运行多轮 trial，并输出最佳参数配置。 |
+| [第 8 节](lesson8/) | 模型序列化与版本管理 | 实现模型序列化器和模型注册表，支持保存、加载、列版本和获取最新版本。 |
+| [第 9 节](lesson9/) | REST API 服务 | 用 FastAPI 封装模型预测服务，提供健康检查、单条预测和批量预测接口。 |
+| [第 10 节](lesson10/) | Docker 容器化 | 编写 Dockerfile 与 Compose 配置，把模型服务打包成可启动、可测试的容器应用。 |
+| [第 11 节](lesson11/) | 性能优化 | 实现预测缓存和批处理优化，并为服务性能建立可测量的延迟/吞吐指标。 |
+| [第 12 节](lesson12/) | 监控与告警 | 定义模型服务指标和漂移检测器，为预测量、延迟、准确率和输入分布建立监控基础。 |
+| [第 13 节](lesson13/) | CI/CD 流水线 | 编写 CI/CD 工作流和质量门控脚本，让代码检查、测试和模型指标检查自动运行。 |
+| [第 14 节](lesson14/) | A/B Testing 与灰度发布 | 实现 A/B 测试路由器、指标收集和统计分析器，支持多版本模型在线对比。 |
+| [第 15 节](lesson15/) | 综合项目：端到端 MLOps 流水线 | 整合前 14 节能力，构建一个覆盖数据、训练、评估、部署、监控、CI/CD 和 A/B 测试的信用风险评估系统。 |
 
-## 🛠️ 环境要求
+## 环境配置
 
 - Python 3.11+
-- Docker & Docker Compose
+- Docker 与 Docker Compose（第 10 节及后续部署/监控相关课节需要）
 - Git
 
-## 🚀 快速开始
+每节课相互独立。进入对应目录后，优先执行：
 
 ```bash
-# 克隆项目
-git clone <repo-url>
-cd algoengineering
-
-# 进入某一天的作业目录
-cd day01
-
-# 查看教案和作业说明
-cat handouts_day01.md   # 知识讲解
-cat assignment_day01.md  # 作业要求
-
-# 运行测试验证
+cd lesson1
+make install
 make test
 ```
 
-## 📂 项目结构
+如果某节课没有 `make install`，请查看该节 `project.md` 的环境准备部分。
 
-```
+## 学习建议
+
+1. 先读 `outline.md`，用 1-2 分钟建立本节认知地图。
+2. 再读 `handout.md`，理解项目会用到的核心概念和易错点。
+3. 按 `project.md` 完成任务，并用 `test/` 中的测试自检。
+4. 完成后再打开 `answer/` 对照参考实现。
+
+## 目录结构
+
+```text
 algoengineering/
-├── README.md               # 本文件
-├── Makefile                # 全局构建命令
-├── day01/ - day15/         # 每日作业目录
-│   ├── handouts_dayXX.md   # 知识讲解
-│   ├── assignment_dayXX.md # 作业说明
-│   ├── Makefile            # 当日构建命令
-│   ├── pyproject.toml      # 当日依赖
-│   ├── src/                # 骨架代码（需要你来完成！）
-│   └── tests/              # 自动化测试
-└── hwanswer/               # 作业参考答案
+├── introduction.md
+├── studentprofile.md
+├── knowledge-points.md
+├── syllabus.md
+├── README.md
+├── lesson1/ ... lesson15/
+│   ├── outline.md
+│   ├── handout.md
+│   ├── project.md
+│   ├── cover.png
+│   ├── src/
+│   ├── answer/
+│   └── test/
+└── Makefile
 ```

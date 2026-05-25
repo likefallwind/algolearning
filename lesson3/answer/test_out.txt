@@ -1,0 +1,372 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.11, pytest-9.0.2, pluggy-1.5.0 -- /home/likefallwind/miniconda3/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /home/likefallwind/code/algoengineering/hwanswer/day03
+plugins: anyio-4.12.1, hydra-core-1.3.2
+collecting ... collected 11 items
+
+test/test_features.py::TestOutlierClipper::test_fit_transform FAILED    [  9%]
+test/test_features.py::TestOutlierClipper::test_returns_self FAILED     [ 18%]
+test/test_features.py::TestOutlierClipper::test_shape_preserved FAILED  [ 27%]
+test/test_features.py::TestLogTransformer::test_basic FAILED            [ 36%]
+test/test_features.py::TestLogTransformer::test_returns_self FAILED     [ 45%]
+test/test_features.py::TestLogTransformer::test_shape_preserved FAILED  [ 54%]
+test/test_features.py::TestFeatureSelector::test_filters_low_variance FAILED [ 63%]
+test/test_features.py::TestFeatureSelector::test_keeps_high_variance FAILED [ 72%]
+test/test_features.py::TestFeatureSelector::test_returns_self FAILED    [ 81%]
+test/test_features.py::TestFeaturePipeline::test_create_pipeline FAILED [ 90%]
+test/test_features.py::TestFeaturePipeline::test_full_pipeline_fit_predict FAILED [100%]
+
+=================================== FAILURES ===================================
+____________________ TestOutlierClipper.test_fit_transform _____________________
+
+self = <tests.test_features.TestOutlierClipper object at 0x764567c8b890>
+
+    def test_fit_transform(self) -> None:
+        X = np.array([[1, 2], [3, 4], [100, 200], [5, 6]])
+        clipper = OutlierClipper(lower_percentile=5, upper_percentile=95)
+>       result = clipper.fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = OutlierClipper(lower_percentile=5, upper_percentile=95)
+X = array([[  1,   2],
+       [  3,   4],
+       [100, 200],
+       [  5,   6]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> OutlierClipper:
+        # TODO: 计算每列的上下界百分位数，存为 lower_bound_ 和 upper_bound_
+>       raise NotImplementedError("请实现 OutlierClipper.fit")
+E       NotImplementedError: 请实现 OutlierClipper.fit
+
+../../day03/src/feature_engineering/transformers.py:27: NotImplementedError
+_____________________ TestOutlierClipper.test_returns_self _____________________
+
+self = <tests.test_features.TestOutlierClipper object at 0x764567c8bd90>
+
+    def test_returns_self(self) -> None:
+        X = np.array([[1], [2], [3]])
+        clipper = OutlierClipper()
+>       assert clipper.fit(X) is clipper
+               ^^^^^^^^^^^^^^
+
+test/test_features.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = OutlierClipper(), X = array([[1],
+       [2],
+       [3]]), y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> OutlierClipper:
+        # TODO: 计算每列的上下界百分位数，存为 lower_bound_ 和 upper_bound_
+>       raise NotImplementedError("请实现 OutlierClipper.fit")
+E       NotImplementedError: 请实现 OutlierClipper.fit
+
+../../day03/src/feature_engineering/transformers.py:27: NotImplementedError
+___________________ TestOutlierClipper.test_shape_preserved ____________________
+
+self = <tests.test_features.TestOutlierClipper object at 0x76456793a3f0>
+
+    def test_shape_preserved(self) -> None:
+        X = np.random.rand(50, 5)
+        clipper = OutlierClipper()
+>       result = clipper.fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = OutlierClipper()
+X = array([[0.98596208, 0.06165091, 0.99936314, 0.35209381, 0.60413117],
+       [0.60420134, 0.72510869, 0.401327  , 0.654... 0.62982614, 0.44785741, 0.60100032, 0.30492794],
+       [0.22704247, 0.35316193, 0.03346813, 0.69255316, 0.56957508]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> OutlierClipper:
+        # TODO: 计算每列的上下界百分位数，存为 lower_bound_ 和 upper_bound_
+>       raise NotImplementedError("请实现 OutlierClipper.fit")
+E       NotImplementedError: 请实现 OutlierClipper.fit
+
+../../day03/src/feature_engineering/transformers.py:27: NotImplementedError
+________________________ TestLogTransformer.test_basic _________________________
+
+self = <tests.test_features.TestLogTransformer object at 0x764567c8bc50>
+
+    def test_basic(self) -> None:
+        X = np.array([[0, 1], [2, 3]])
+        transformer = LogTransformer()
+>       result = transformer.fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LogTransformer(), X = array([[0, 1],
+       [2, 3]]), y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> LogTransformer:
+        # TODO: 这是无状态变换，fit 只需返回 self
+>       raise NotImplementedError("请实现 LogTransformer.fit")
+E       NotImplementedError: 请实现 LogTransformer.fit
+
+../../day03/src/feature_engineering/transformers.py:42: NotImplementedError
+_____________________ TestLogTransformer.test_returns_self _____________________
+
+self = <tests.test_features.TestLogTransformer object at 0x764567c8bed0>
+
+    def test_returns_self(self) -> None:
+        transformer = LogTransformer()
+>       assert transformer.fit(np.array([[1]])) is transformer
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LogTransformer(), X = array([[1]]), y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> LogTransformer:
+        # TODO: 这是无状态变换，fit 只需返回 self
+>       raise NotImplementedError("请实现 LogTransformer.fit")
+E       NotImplementedError: 请实现 LogTransformer.fit
+
+../../day03/src/feature_engineering/transformers.py:42: NotImplementedError
+___________________ TestLogTransformer.test_shape_preserved ____________________
+
+self = <tests.test_features.TestLogTransformer object at 0x76456793a650>
+
+    def test_shape_preserved(self) -> None:
+        X = np.random.rand(20, 3)
+>       result = LogTransformer().fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = LogTransformer()
+X = array([[0.89641551, 0.71729753, 0.54706218],
+       [0.51702436, 0.32998566, 0.86341207],
+       [0.13462206, 0.059091...13, 0.77376896, 0.16576811],
+       [0.41415004, 0.6095037 , 0.58560143],
+       [0.9394283 , 0.19832349, 0.4238315 ]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> LogTransformer:
+        # TODO: 这是无状态变换，fit 只需返回 self
+>       raise NotImplementedError("请实现 LogTransformer.fit")
+E       NotImplementedError: 请实现 LogTransformer.fit
+
+../../day03/src/feature_engineering/transformers.py:42: NotImplementedError
+________________ TestFeatureSelector.test_filters_low_variance _________________
+
+self = <tests.test_features.TestFeatureSelector object at 0x764567560050>
+
+    def test_filters_low_variance(self) -> None:
+        X = np.array([[1, 0.001], [2, 0.001], [3, 0.001], [4, 0.002]])
+        selector = FeatureSelector(threshold=0.01)
+>       result = selector.fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FeatureSelector()
+X = array([[1.e+00, 1.e-03],
+       [2.e+00, 1.e-03],
+       [3.e+00, 1.e-03],
+       [4.e+00, 2.e-03]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> FeatureSelector:
+        # TODO: 计算每列方差，存为 variances_
+        # TODO: 记录高方差特征的索引为 selected_features_
+>       raise NotImplementedError("请实现 FeatureSelector.fit")
+E       NotImplementedError: 请实现 FeatureSelector.fit
+
+../../day03/src/feature_engineering/transformers.py:64: NotImplementedError
+_________________ TestFeatureSelector.test_keeps_high_variance _________________
+
+self = <tests.test_features.TestFeatureSelector object at 0x764567560190>
+
+    def test_keeps_high_variance(self) -> None:
+        X = np.random.rand(100, 5) * 100
+        selector = FeatureSelector(threshold=0.01)
+>       result = selector.fit_transform(X)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/utils/_set_output.py:316: in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../../miniconda3/lib/python3.13/site-packages/sklearn/base.py:907: in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FeatureSelector()
+X = array([[52.67397987, 72.14074209, 85.44023894, 76.71758794, 15.68900895],
+       [ 2.21582995, 92.4679349 , 83.6989935...067, 62.33507339,  2.23916517, 97.23036031],
+       [87.12586231,  9.07686299,  7.86829261, 90.28871769, 92.63770081]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> FeatureSelector:
+        # TODO: 计算每列方差，存为 variances_
+        # TODO: 记录高方差特征的索引为 selected_features_
+>       raise NotImplementedError("请实现 FeatureSelector.fit")
+E       NotImplementedError: 请实现 FeatureSelector.fit
+
+../../day03/src/feature_engineering/transformers.py:64: NotImplementedError
+____________________ TestFeatureSelector.test_returns_self _____________________
+
+self = <tests.test_features.TestFeatureSelector object at 0x76456793a780>
+
+    def test_returns_self(self) -> None:
+        selector = FeatureSelector()
+>       assert selector.fit(np.random.rand(10, 3)) is selector
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/test_features.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FeatureSelector()
+X = array([[0.49459487, 0.20617965, 0.63295946],
+       [0.13096674, 0.74927702, 0.12570467],
+       [0.99069498, 0.561614...1 , 0.61981978, 0.88824261],
+       [0.03635237, 0.04571386, 0.95837076],
+       [0.45135097, 0.98948023, 0.89033384]])
+y = None
+
+    def fit(self, X: np.ndarray, y: np.ndarray | None = None) -> FeatureSelector:
+        # TODO: 计算每列方差，存为 variances_
+        # TODO: 记录高方差特征的索引为 selected_features_
+>       raise NotImplementedError("请实现 FeatureSelector.fit")
+E       NotImplementedError: 请实现 FeatureSelector.fit
+
+../../day03/src/feature_engineering/transformers.py:64: NotImplementedError
+___________________ TestFeaturePipeline.test_create_pipeline ___________________
+
+self = <tests.test_features.TestFeaturePipeline object at 0x7645675602d0>
+
+    def test_create_pipeline(self) -> None:
+>       pipeline = create_feature_pipeline(
+            numeric_features=["a", "b"],
+            categorical_features=["c"],
+        )
+
+test/test_features.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+numeric_features = ['a', 'b'], categorical_features = ['c']
+
+    def create_feature_pipeline(
+        numeric_features: list[str],
+        categorical_features: list[str],
+    ) -> ColumnTransformer:
+        """创建特征处理管道。
+    
+        数值特征处理流程: OutlierClipper → StandardScaler
+        类别特征处理流程: OneHotEncoder
+    
+        Args:
+            numeric_features: 数值特征列名列表
+            categorical_features: 类别特征列名列表
+    
+        Returns:
+            配置好的 ColumnTransformer
+        """
+        # TODO: 实现特征管道
+>       raise NotImplementedError("请实现 create_feature_pipeline")
+E       NotImplementedError: 请实现 create_feature_pipeline
+
+../../day03/src/feature_engineering/pipeline.py:26: NotImplementedError
+______________ TestFeaturePipeline.test_full_pipeline_fit_predict ______________
+
+self = <tests.test_features.TestFeaturePipeline object at 0x764567560410>
+
+    def test_full_pipeline_fit_predict(self) -> None:
+        iris = load_iris(as_frame=True)
+        df = iris.frame
+        feature_names = [c for c in df.columns if c != "target"]
+>       pipeline = create_full_pipeline(
+            numeric_features=feature_names,
+            categorical_features=[],
+        )
+
+test/test_features.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+numeric_features = ['sepal length (cm)', 'sepal width (cm)', 'petal length (cm)', 'petal width (cm)']
+categorical_features = [], model_type = 'logistic_regression'
+
+    def create_full_pipeline(
+        numeric_features: list[str],
+        categorical_features: list[str],
+        model_type: str = "logistic_regression",
+    ) -> Pipeline:
+        """创建包含预处理和模型的完整管道。
+    
+        Args:
+            numeric_features: 数值特征列名列表
+            categorical_features: 类别特征列名列表
+            model_type: 模型类型 ("logistic_regression", "random_forest")
+    
+        Returns:
+            完整的 sklearn Pipeline
+        """
+        # TODO: 实现完整管道
+>       raise NotImplementedError("请实现 create_full_pipeline")
+E       NotImplementedError: 请实现 create_full_pipeline
+
+../../day03/src/feature_engineering/pipeline.py:45: NotImplementedError
+=========================== short test summary info ============================
+FAILED test/test_features.py::TestOutlierClipper::test_fit_transform - NotIm...
+FAILED test/test_features.py::TestOutlierClipper::test_returns_self - NotImp...
+FAILED test/test_features.py::TestOutlierClipper::test_shape_preserved - Not...
+FAILED test/test_features.py::TestLogTransformer::test_basic - NotImplemente...
+FAILED test/test_features.py::TestLogTransformer::test_returns_self - NotImp...
+FAILED test/test_features.py::TestLogTransformer::test_shape_preserved - Not...
+FAILED test/test_features.py::TestFeatureSelector::test_filters_low_variance
+FAILED test/test_features.py::TestFeatureSelector::test_keeps_high_variance
+FAILED test/test_features.py::TestFeatureSelector::test_returns_self - NotIm...
+FAILED test/test_features.py::TestFeaturePipeline::test_create_pipeline - No...
+FAILED test/test_features.py::TestFeaturePipeline::test_full_pipeline_fit_predict
+============================== 11 failed in 1.66s ==============================
